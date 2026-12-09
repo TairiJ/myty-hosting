@@ -94,7 +94,8 @@ flowchart TD
 │   ├── ARCHITECTURE.md           # Deep dive into network, Traefik, & container setup
 │   ├── AGILE_WORKFLOW.md         # Full Agile guidelines and commit conventions
 │   ├── HOSTING_STRATEGY.md       # Architectural justification: Droplet vs GitHub Pages
-│   └── BACKLOG.md                # Sprint backlog of atomic user stories
+│   ├── BACKLOG.md                # Sprint backlog of atomic user stories
+│   └── RAG_BLUEPRINT.md          # Local-first Communication & Context RAG design (no real data)
 ├── src/
 │   └── index.html                # Flagship SPA (Hero, Pillars, Work, Signal Log, Public Code, Contact)
 ├── tests/
