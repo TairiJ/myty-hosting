@@ -21,8 +21,11 @@ class WebsiteValidationTests(unittest.TestCase):
     def test_site_identity_and_components(self):
         content = self.html_file.read_text(encoding='utf-8')
         self.assertIn('myty.world', content, 'Missing reference to myty.world')
-        self.assertIn('calculator', content.lower(), 'Missing calculator section')
-        self.assertIn('id="calcResult"', content, 'Missing calculator display element')
+
+    def test_calculator_has_been_removed(self):
+        content = self.html_file.read_text(encoding='utf-8').lower()
+        for leftover in ('id="calculator"', 'id="calcresult"', 'calc-key', 'calchistory', 'creator calculator'):
+            self.assertNotIn(leftover, content, f'Calculator remnant still on the page: {leftover}')
 
     def test_dockerfile_exists(self):
         dockerfile = self.root / 'Dockerfile'
@@ -48,34 +51,6 @@ class WebsiteValidationTests(unittest.TestCase):
             self.assertTrue(doc.exists(), f'Missing required documentation file: {doc}')
             self.assertGreater(doc.stat().st_size, 50, f'Documentation file should not be empty: {doc}')
 
-
-    def test_calculator_del_resets_queue_after_eval(self):
-        content = self.html_file.read_text(encoding='utf-8')
-        # Verify doDel handles isError and justEvaled by calling doAC() to clear the operation queue
-        self.assertIn('function doDel()', content)
-        self.assertIn('if (isError || justEvaled) {\n          doAC();', content)
-
-    def test_calculator_equals_does_not_repeat_after_result(self):
-        content = self.html_file.read_text(encoding='utf-8')
-        # Verify doEquals guards against repeated evaluation and clears operator
-        self.assertIn('if (isError || operator === null || justEvaled || awaitingOperand || display === \'\') return;', content)
-        self.assertIn('operator = null;', content)
-
-    def test_calculator_equals_requires_second_operand(self):
-        content = self.html_file.read_text(encoding='utf-8')
-        # Verify doEquals requires an actual second operand before calculating
-        self.assertIn('const cur = parseFloat(display);', content)
-
-    def test_calculator_error_state_handling(self):
-        content = self.html_file.read_text(encoding='utf-8')
-        # Verify isError state variable exists
-        self.assertIn('let isError', content)
-        # Verify inputNum resets error state on number typing
-        self.assertIn('if (isError) {\n          isError = false;\n          display = v;', content)
-        # Verify guards against operators, decimals, and sci functions during error state
-        self.assertIn('function inputDecimal() {\n        if (isError) return;', content)
-        self.assertIn('function inputOp(rawOp) {\n        if (isError) return;', content)
-        self.assertIn('function doSci(fn) {\n        if (isError) return;', content)
 
     def test_portfolio_and_rag_links_present(self):
         content = self.html_file.read_text(encoding='utf-8')

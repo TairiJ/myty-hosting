@@ -13,7 +13,7 @@ This backlog contains atomic, prioritized user stories formatted for immediate c
 - **User Story:**
   As a mobile visitor browsing `myty.world`,  
   I want a responsive slide-out navigation menu,  
-  So that I can smoothly navigate between Hero, Jukebox, Pillars, and Calculator on smaller screens.
+  So that I can smoothly navigate between Hero, Pillars, Work, and Contact on smaller screens.
 - **Acceptance Criteria:**
   - [ ] Hamburger toggle button appears on viewports `< 768px`.
   - [ ] Clicking toggle expands an accessible mobile drawer with all navigation links.
@@ -27,6 +27,7 @@ This backlog contains atomic, prioritized user stories formatted for immediate c
 ---
 
 ### Issue #2 — `feat(calculator): Add Radian/Degree toggle for scientific trigonometric functions`
+> **Retired:** The on-site calculator was removed from myty.world, so this story no longer applies. It is kept here for project history.
 - **User Story:**
   As a STEM student using the scientific calculator,  
   I want to toggle trigonometric calculations between Degrees and Radians,  

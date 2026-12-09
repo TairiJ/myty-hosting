@@ -96,7 +96,7 @@ flowchart TD
 │   ├── HOSTING_STRATEGY.md       # Architectural justification: Droplet vs GitHub Pages
 │   └── BACKLOG.md                # Sprint backlog of atomic user stories
 ├── src/
-│   └── index.html                # Flagship SPA (Hero, Jukebox, Pillars, Calculator)
+│   └── index.html                # Flagship SPA (Hero, Pillars, Work, Signal Log, Public Code, Contact)
 ├── tests/
 │   └── test_website.py           # Automated CI validation test suite
 ├── Dockerfile                    # Containerization specification (httpd:2.4-alpine)
@@ -119,9 +119,10 @@ python -m unittest tests/test_website.py -v
 
 ### 2. Character Encoding & Glyph Safety
 When modifying `src/index.html`:
-- **HTML Buttons:** Use HTML entities (`&divide;`, `&times;`, `&minus;`, `&plusmn;`, `&radic;`, `x&sup2;`, `&pi;`). Never embed raw multi-byte UTF-8 glyphs in attributes.
-- **Keypad `data-val`:** Use pure ASCII (`/`, `*`, `-`, `+`).
-- **JavaScript Display:** Use Unicode escape sequences (`\u2212`, `\u00D7`, `\u00F7`, `\u03C0`).
+- **HTML Text:** Use HTML entities (`&middot;`, `&rarr;`, `&amp;`, `&mdash;`) for symbols. Never embed raw multi-byte UTF-8 glyphs in attributes.
+- **`data-*` Attributes:** Use pure ASCII values.
+- **JavaScript Strings:** Use Unicode escape sequences (e.g. `\u2192`) for non-ASCII symbols.
+- *Note:* The on-site calculator was retired; its keypad rules were removed with it.
 
 ### 3. Container & Docker Compose Validation
 Validate the compose file syntax:
