@@ -2,3 +2,15 @@ data/
 __pycache__/
 *.pyc
 .pytest_cache/
+qdrant_storage/
+qdrant/
+chroma/
+.chroma/
+vectordb/
+vector_db/
+*.sqlite
+*.sqlite3
+*.db
+*.m4a
+*.wav
+*.opus

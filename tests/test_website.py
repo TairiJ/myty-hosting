@@ -52,6 +52,20 @@ class WebsiteValidationTests(unittest.TestCase):
             self.assertGreater(doc.stat().st_size, 50, f'Documentation file should not be empty: {doc}')
 
 
+    def test_private_data_fence_is_in_place(self):
+        required = ['data/', '*.json', 'qdrant_storage/', 'chroma/']
+        agent_ignore = (self.root / '.antigravityignore').read_text(encoding='utf-8')
+        for pattern in required:
+            self.assertIn(pattern, agent_ignore, f'.antigravityignore must list {pattern}')
+        git_ignore = (self.root / '.gitignore').read_text(encoding='utf-8')
+        for pattern in ('data/', 'qdrant_storage/', 'chroma/'):
+            self.assertIn(pattern, git_ignore, f'.gitignore must list {pattern}')
+        docker_ignore = (self.root / '.dockerignore').read_text(encoding='utf-8')
+        self.assertIn('data/', docker_ignore, '.dockerignore must list data/')
+        agents = (self.root / 'AGENTS.md').read_text(encoding='utf-8')
+        self.assertIn('Private Data Fence', agents, 'AGENTS.md must keep the Private Data Fence section')
+        self.assertIn('NEVER Ingest Private Data', agents)
+
     def test_portfolio_and_rag_links_present(self):
         content = self.html_file.read_text(encoding='utf-8')
         self.assertIn('/portfolio/', content)
