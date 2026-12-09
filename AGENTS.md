@@ -97,7 +97,7 @@ flowchart TD
 │   ├── BACKLOG.md                # Sprint backlog of atomic user stories
 │   └── RAG_BLUEPRINT.md          # Local-first Communication & Context RAG design (no real data)
 ├── src/
-│   └── index.html                # Flagship SPA (Hero, Pillars, Work, Signal Log, Public Code, Contact)
+│   └── index.html                # Landing page: elevator pitch for the portfolio and the RAG project (Hero, Work, Public Code, RAG demo, Beyond the code, Contact)
 ├── tests/
 │   └── test_website.py           # Automated CI validation test suite
 ├── Dockerfile                    # Containerization specification (httpd:2.4-alpine)

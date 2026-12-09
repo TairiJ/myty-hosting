@@ -22,6 +22,40 @@ class WebsiteValidationTests(unittest.TestCase):
         content = self.html_file.read_text(encoding='utf-8')
         self.assertIn('myty.world', content, 'Missing reference to myty.world')
 
+    def test_landing_page_pitch_sections_exist(self):
+        content = self.html_file.read_text(encoding='utf-8')
+        for section_id in ('id="work"', 'id="rag"', 'id="craft"', 'id="code"', 'id="contact"'):
+            self.assertIn(section_id, content, f'Landing page is missing {section_id}')
+        self.assertIn('href="/portfolio/"', content, 'Landing page must link to the portfolio')
+        self.assertIn('docs/RAG_BLUEPRINT.md', content, 'RAG section must link to the public blueprint')
+
+    def test_rag_demo_is_interactive_and_clearly_synthetic(self):
+        content = self.html_file.read_text(encoding='utf-8')
+        for case in ('subtext', 'agreement', 'draft'):
+            self.assertIn(f'data-case="{case}"', content, f'Demo is missing the {case} question')
+        self.assertIn('made-up messages', content, 'Demo must say it uses made-up messages')
+        self.assertIn('is not a real person', content, 'Demo must say the demo contact is fictional')
+
+    def test_images_have_alt_text_and_exist_locally(self):
+        import re
+        content = self.html_file.read_text(encoding='utf-8')
+        self.assertEqual(len(re.findall(r'<h1[\s>]', content)), 1, 'Page must have exactly one h1')
+        for tag in re.findall(r'<img\b[^>]*>', content):
+            self.assertRegex(tag, r'alt="[^"]+"', f'Image without alt text: {tag}')
+            src = re.search(r'src="([^"]+)"', tag).group(1)
+            if not src.startswith(('http://', 'https://', 'data:')):
+                self.assertTrue((self.html_file.parent / src).is_file(), f'Image file missing: {src}')
+
+    def test_public_code_never_shows_an_empty_loading_state(self):
+        content = self.html_file.read_text(encoding='utf-8')
+        self.assertGreaterEqual(content.count('class="repo-card"'), 2, 'Public code needs static fallback cards')
+        self.assertNotIn('Loading current public projects', content)
+
+    def test_qa_environment_is_visibly_marked(self):
+        content = self.html_file.read_text(encoding='utf-8')
+        self.assertIn('id="qaStrip"', content)
+        self.assertIn("indexOf('qa.')", content)
+
     def test_calculator_has_been_removed(self):
         content = self.html_file.read_text(encoding='utf-8').lower()
         for leftover in ('id="calculator"', 'id="calcresult"', 'calc-key', 'calchistory', 'creator calculator'):
