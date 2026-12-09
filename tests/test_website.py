@@ -80,7 +80,7 @@ class WebsiteValidationTests(unittest.TestCase):
     def test_portfolio_and_rag_links_present(self):
         content = self.html_file.read_text(encoding='utf-8')
         self.assertIn('/portfolio/', content)
-        self.assertIn('at-the-helm.myty.world', content)
+        self.assertIn('rag.myty.world', content)
 
         portfolio_html = self.root / 'src' / 'portfolio' / 'index.html'
         self.assertTrue(portfolio_html.exists(), 'src/portfolio/index.html mirror must exist')
@@ -88,7 +88,7 @@ class WebsiteValidationTests(unittest.TestCase):
         self.assertIn('Forward Deployed', p_content)
         self.assertIn('C3 AI', p_content)
         self.assertIn('In Progress', p_content)
-        self.assertIn('https://at-the-helm.myty.world', p_content)
+        self.assertIn('https://rag.myty.world', p_content)
 
 
 if __name__ == '__main__':

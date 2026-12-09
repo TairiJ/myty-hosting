@@ -268,7 +268,7 @@ The study observed an inverse correlation between IRL competency and digital sel
 MYTY World runs on an Ubuntu 24.04 LTS DigitalOcean Droplet (142.93.54.117) using Docker Engine, Docker Compose, and Traefik v3.7 as the sole edge reverse proxy binding ports 80 and 443. All HTTP traffic redirects to HTTPS, and Let's Encrypt ACME HTTP-01 certificates renew automatically.
 
 # Environment Isolation & CI/CD Promotion
-Changes land on the qa branch first, triggering GitHub Actions (.github/workflows/deploy.yml) to run Python unittest checks, build container images, push to ghcr.io/tairij/myty-hosting, and deploy over SSH as the hardened non-root deployer user (PermitRootLogin no, PasswordAuthentication no) to qa.myty.world. After QA verification, pull requests merge into main to deploy production at myty.world and companion services such as at-the-helm.myty.world on the shared hosting-web Docker bridge network.""",
+Changes land on the qa branch first, triggering GitHub Actions (.github/workflows/deploy.yml) to run Python unittest checks, build container images, push to ghcr.io/tairij/myty-hosting, and deploy over SSH as the hardened non-root deployer user (PermitRootLogin no, PasswordAuthentication no) to qa.myty.world. After QA verification, pull requests merge into main to deploy production at myty.world and companion services such as rag.myty.world on the shared hosting-web Docker bridge network.""",
     },
 ]
 

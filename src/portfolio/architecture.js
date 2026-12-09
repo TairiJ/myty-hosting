@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const responses = {
         "employer-design": "Navigating to Role Fit... Here is how the C3 AI Forward Deployed Engineer posting shaped this portfolio alongside NYU IT and Norstella benchmarks.",
         "career-research": "Navigating to AI Career Research... Reviewing 2025-2026 signals from LinkedIn, Autodesk, Stanford AI Index, OpenAI, Databricks, and Deployment.io.",
-        rag: "Opening the live At The Helm RAG studio at https://at-the-helm.myty.world in a new tab...",
+        rag: "Opening the live At The Helm RAG studio at https://rag.myty.world in a new tab...",
         projects: "Orchestrating navigation to Technical Proofs... Located At The Helm, Knowledge Proctor (In Progress), OmniFit, and MYTY Cloud Hosting.",
         skills: "Mapping the Technical Arsenal... Accessing RAG, MCP, RBAC, and Full-stack capabilities.",
         contact: "Initiating Visionary Inquiry bridge... Preparing the communication portal.",
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Trigger Modal
                     document.querySelector('.trigger-vision').click();
                 } else if (action === 'rag') {
-                    window.open('https://at-the-helm.myty.world', '_blank', 'noopener');
+                    window.open('https://rag.myty.world', '_blank', 'noopener');
                 } else {
                     // Scroll to ID
                     const target = document.getElementById(action);

@@ -38,7 +38,7 @@ services:
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.at-the-helm.rule=Host(`at-the-helm.myty.world`)"
+      - "traefik.http.routers.at-the-helm.rule=Host(`rag.myty.world`)"
       - "traefik.http.routers.at-the-helm.entrypoints=websecure"
       - "traefik.http.routers.at-the-helm.tls.certresolver=letsencrypt"
       - "traefik.http.services.at-the-helm.loadbalancer.server.port=8000"
