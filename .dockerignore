@@ -1,0 +1,21 @@
+# Keep private data and VCS history out of every image build context
+.git
+data/
+**/data/
+qdrant_storage/
+qdrant/
+chroma/
+.chroma/
+vectordb/
+vector_db/
+*.sqlite
+*.sqlite3
+*.db
+*.m4a
+*.wav
+*.opus
+__pycache__/
+*.pyc
+# Museum build (npm installs inside the image)
+**/node_modules
+**/dist

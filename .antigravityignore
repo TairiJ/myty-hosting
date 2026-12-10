@@ -1,0 +1,41 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# PRIVATE DATA FENCE — keep AI agents out of personal data.
+#
+# The Interpersonal Communication & Context RAG works with private chat logs,
+# voice-memo transcripts and personal notes. None of that may ever be read,
+# indexed, summarised or sent to a model by an agent working on this repo.
+# See AGENTS.md, section 7 ("Private Data Fence"), for the full rules.
+#
+# These patterns use .gitignore syntax. This file is advisory: the stronger
+# protection is keeping raw data OUTSIDE this repository folder entirely.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Raw data and anything derived from it
+data/
+**/data/
+
+# Structured exports (chat exports and notes often arrive as JSON).
+# Side effect: this also hides the repo's own JSON files, such as evidence.json
+# and examples/hosting.example.json. That is intentional.
+*.json
+
+# Vector stores (Qdrant or ChromaDB)
+qdrant_storage/
+qdrant/
+chroma/
+.chroma/
+vectordb/
+vector_db/
+
+# Common chat-export and database formats
+_chat.txt
+WhatsApp Chat*
+*.sqlite
+*.sqlite3
+*.db
+chat.db
+
+# Voice memos (transcribed locally with Whisper)
+*.m4a
+*.wav
+*.opus
