@@ -65,7 +65,7 @@ main { max-width: 960px; margin: 0 auto; padding: 0 1rem 3rem; }
 /* choose */
 .choose { padding: clamp(1.5rem, 6vw, 4rem) 0 1rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; margin: 2.2rem 0 1.5rem; }
-.pcard { text-align: left; font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line); border-radius: 28px; padding: 1.6rem; background: var(--card); backdrop-filter: blur(8px); display: grid; gap: .9rem; transition: transform .25s ease, border-color .25s, box-shadow .25s; }
+.pcard { grid-template-rows: auto auto 1fr auto; text-align: left; font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line); border-radius: 28px; padding: 1.6rem; background: var(--card); backdrop-filter: blur(8px); display: grid; gap: .9rem; transition: transform .25s ease, border-color .25s, box-shadow .25s; }
 .pcard:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 40px -22px var(--c); }
 .pcard h2 { font-size: 2rem; }
 .pcard p { color: var(--soft); }

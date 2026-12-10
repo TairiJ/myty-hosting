@@ -154,6 +154,16 @@ class MemoryLaneTests(unittest.TestCase):
 
     def test_static_page_served(self):
         self.assertEqual(self.c.get("/").status_code, 200)
+        self.assertEqual(self.c.get("/static/app.js").status_code, 200)
+        self.assertEqual(self.c.get("/static/app.css").status_code, 200)
+
+    def test_page_has_no_inline_script_and_labels_demo_as_public(self):
+        html = (Path(__file__).resolve().parents[1] / "static" / "index.html").read_text(encoding="utf-8")
+        import re
+        for tag in re.findall(r"<script\b[^>]*>", html):
+            self.assertIn("src=", tag, "Inline scripts are blocked by the CSP")
+        self.assertIn("This is a public demo", html)
+        self.assertEqual(html.count("<h1"), 2)  # one per view; only one is visible at a time
 
 
 if __name__ == "__main__":

@@ -96,11 +96,15 @@ flowchart TD
 │   ├── HOSTING_STRATEGY.md       # Architectural justification: Droplet vs GitHub Pages
 │   ├── BACKLOG.md                # Sprint backlog of atomic user stories
 │   └── RAG_BLUEPRINT.md          # Local-first Communication & Context RAG design (no real data)
+├── apps/
+│   └── memory-lane/              # MemoryLane demo (Flask + SQLite) at memory-lane.myty.world
+├── museum/                       # Team RAG Museum (Vite + React) at museum.myty.world. Do not edit from site work
 ├── src/
 │   └── index.html                # Landing page: elevator pitch for the portfolio and the RAG project (Hero, Work, Public Code, RAG demo, Beyond the code, Contact)
 ├── tests/
 │   └── test_website.py           # Automated CI validation test suite
-├── Dockerfile                    # Containerization specification (httpd:2.4-alpine)
+├── Dockerfile                    # Landing page and portfolio image (httpd:2.4-alpine serving src/)
+├── Dockerfile.museum             # Museum image (node build, then httpd)
 ├── AGENTS.md                     # This file (AI developer manual)
 └── README.md                     # Public repository landing page & test evidence
 ```
