@@ -32,14 +32,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r apps/memory-lane/requirements.txt
 
-      - name: Run Tests
+      - name: Run Website & MemoryLane Tests
         run: python -m unittest tests/test_website.py apps/memory-lane/tests/test_memory_lane.py -v
 
       - name: Set up Node.js for Museum Tests
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
-          cache: 'npm'
+          node-version: "22"
+          cache: "npm"
           cache-dependency-path: museum/package-lock.json
 
       - name: Cache Museum Embedding Model
@@ -69,8 +69,8 @@ jobs:
         run: |
           REPO_LOWER=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
           echo "image_repo=ghcr.io/${REPO_LOWER}" >> "$GITHUB_OUTPUT"
-          echo "rag_repo=ghcr.io/${REPO_LOWER}-rag" >> "$GITHUB_OUTPUT"
           echo "museum_repo=ghcr.io/${REPO_LOWER}-museum" >> "$GITHUB_OUTPUT"
+          echo "memory_lane_repo=ghcr.io/${REPO_LOWER}-memory-lane" >> "$GITHUB_OUTPUT"
           echo "compose_b64=$(base64 -w0 deploy/docker-compose.yml)" >> "$GITHUB_OUTPUT"
 
           if [ "${{ github.ref }}" = "refs/heads/main" ]; then
@@ -102,27 +102,27 @@ jobs:
             ${{ steps.env.outputs.image_repo }}:${{ steps.env.outputs.image_tag }}
             ${{ steps.env.outputs.image_repo }}:${{ github.sha }}
 
-      - name: Build and Push Museum
+      - name: Build and Push Museum Docker Image
         uses: docker/build-push-action@v6
         with:
-          context: .
-          file: Dockerfile.museum
+          context: ./museum
           push: true
           platforms: linux/amd64
           tags: |
             ${{ steps.env.outputs.museum_repo }}:${{ steps.env.outputs.image_tag }}
             ${{ steps.env.outputs.museum_repo }}:${{ github.sha }}
 
-      - name: Build and Push Museum Docker Image
-        uses: docker/build-push-action@v5
+      - name: Build and Push MemoryLane
+        uses: docker/build-push-action@v6
         with:
-          context: ./museum
+          context: ./apps/memory-lane
           push: true
+          platforms: linux/amd64
           tags: |
-            ${{ steps.env-meta.outputs.museum_repo }}:${{ steps.env-meta.outputs.image_tag }}
-            ${{ steps.env-meta.outputs.museum_repo }}:${{ github.sha }}
+            ${{ steps.env.outputs.memory_lane_repo }}:${{ steps.env.outputs.image_tag }}
+            ${{ steps.env.outputs.memory_lane_repo }}:${{ github.sha }}
 
-      - name: Deploy to DigitalOcean Server via SSH
+      - name: Deploy to VPS
         uses: appleboy/ssh-action@v1.0.3
         env:
           COMPOSE_B64: ${{ steps.env.outputs.compose_b64 }}
@@ -130,16 +130,23 @@ jobs:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
+          command_timeout: 30m
           envs: COMPOSE_B64
           script: |
-            echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-            export PROD_IMAGE=${{ steps.env-meta.outputs.image_repo }}:latest
-            export QA_IMAGE=${{ steps.env-meta.outputs.image_repo }}:qa
-            export HELM_IMAGE=${{ steps.env-meta.outputs.rag_repo }}:${{ steps.env-meta.outputs.image_tag }}
-            export MUSEUM_IMAGE=${{ steps.env-meta.outputs.museum_repo }}:${{ steps.env-meta.outputs.image_tag }}
+            set -e
+
+            echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io \
+              -u "${{ github.actor }}" \
+              --password-stdin
+
+            export PROD_IMAGE=${{ steps.env.outputs.image_repo }}:latest
+            export QA_IMAGE=${{ steps.env.outputs.image_repo }}:qa
+            export MUSEUM_IMAGE=${{ steps.env.outputs.museum_repo }}:${{ steps.env.outputs.image_tag }}
+            export MEMORY_LANE_IMAGE=${{ steps.env.outputs.memory_lane_repo }}:${{ steps.env.outputs.image_tag }}
+
             mkdir -p /home/deployer/app
             echo "$COMPOSE_B64" | base64 -d > /home/deployer/app/docker-compose.yml
             cd /home/deployer/app
-            docker compose pull ${{ steps.env-meta.outputs.compose_service }} at-the-helm museum
-            docker compose up -d ${{ steps.env-meta.outputs.compose_service }} at-the-helm museum
+            docker compose pull --quiet "${{ steps.env.outputs.service }}" museum memory-lane
+            docker compose up -d --force-recreate "${{ steps.env.outputs.service }}" museum memory-lane
             docker compose ps

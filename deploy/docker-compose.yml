@@ -31,12 +31,17 @@ services:
     restart: unless-stopped
     networks:
       - hosting-web
+    volumes:
+      - museum-data:/app/.pglite-data
+    environment:
+      - PORT=8000
+      - EDITORIAL_API_KEY=${EDITORIAL_API_KEY:-is373-dev-editorial-key}
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.museum.rule=Host(`museum.myty.world`)"
       - "traefik.http.routers.museum.entrypoints=websecure"
       - "traefik.http.routers.museum.tls.certresolver=letsencrypt"
-      - "traefik.http.services.museum.loadbalancer.server.port=80"
+      - "traefik.http.services.museum.loadbalancer.server.port=8000"
 
   memory-lane:
     image: ${MEMORY_LANE_IMAGE:-ghcr.io/tairij/myty-hosting-memory-lane:latest}
@@ -56,27 +61,9 @@ services:
       - "traefik.http.routers.memory-lane.tls.certresolver=letsencrypt"
       - "traefik.http.services.memory-lane.loadbalancer.server.port=8000"
 
-  museum:
-    image: ${MUSEUM_IMAGE:-ghcr.io/tairij/myty-hosting-museum:latest}
-    container_name: museum
-    restart: unless-stopped
-    networks:
-      - hosting-web
-    volumes:
-      - museum-data:/app/.pglite-data
-    environment:
-      - PORT=8000
-      - EDITORIAL_API_KEY=${EDITORIAL_API_KEY:-is373-dev-editorial-key}
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.museum.rule=Host(`museum.myty.world`)"
-      - "traefik.http.routers.museum.entrypoints=websecure"
-      - "traefik.http.routers.museum.tls.certresolver=letsencrypt"
-      - "traefik.http.services.museum.loadbalancer.server.port=8000"
-
 volumes:
-  helm-data:
   museum-data:
+  memory-lane-data:
 
 networks:
   hosting-web:
