@@ -339,7 +339,10 @@ export class ContentStorage {
   /**
    * Chosen Retrieval Approach: pgvector semantic cosine similarity over APPROVED chunks only.
    */
-  async searchVectorApproved(queryText, { topK = 3, minSimilarity = 0.30 } = {}) {
+  async searchVectorApproved(
+    queryText,
+    { topK = 3, minSimilarity = process.env.LIGHTWEIGHT_EMBEDDER === '1' ? 0.14 : 0.30 } = {}
+  ) {
     const cleanQ = String(queryText || '').trim();
     if (!cleanQ) {
       throw new Error('Invalid input: query cannot be empty.');

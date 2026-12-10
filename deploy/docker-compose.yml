@@ -35,6 +35,8 @@ services:
       - museum-data:/app/.pglite-data
     environment:
       - PORT=8000
+      - LIGHTWEIGHT_EMBEDDER=1
+      - NODE_OPTIONS=--max-old-space-size=192
       - EDITORIAL_API_KEY=${EDITORIAL_API_KEY:-is373-dev-editorial-key}
     labels:
       - "traefik.enable=true"
