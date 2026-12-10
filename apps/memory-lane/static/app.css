@@ -24,7 +24,7 @@ body.p-lucia { --accent: var(--rose); --accent-soft: #f6d5df; --glow-a: #f9d6dd;
   body.p-lucia { --accent-soft: #4f2d42; --glow-a: #4a2540; --glow-b: #4a3430; }
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; color-scheme: light dark; }
 body {
   margin: 0; min-height: 100vh; color: var(--ink); background: var(--paper);
   background-image: radial-gradient(60rem 36rem at 15% -10%, var(--glow-a), transparent 60%), radial-gradient(50rem 30rem at 100% 10%, var(--glow-b), transparent 60%);
@@ -72,7 +72,8 @@ main { max-width: 960px; margin: 0 auto; padding: 0 1rem 3rem; }
 .pcard .go { color: var(--c); font-weight: 600; font-size: .95rem; }
 .orb { --c: var(--accent); width: 4.2rem; height: 4.2rem; border-radius: 50%; display: grid; place-items: center; font: 600 1.7rem var(--serif); color: #fff; background: radial-gradient(circle at 30% 25%, #ffffff66, transparent 45%), var(--c); box-shadow: 0 10px 28px -10px var(--c); flex: none; }
 
-input[type=text], input[type=password], input:not([type]), textarea { width: 100%; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: .7rem .95rem; }
+input[type=text], input[type=password], input[type=date], input:not([type]), select, textarea { width: 100%; min-width: 0; font: inherit; font-size: .95rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: .6rem .85rem; }
+.note-form select, .note-form input[type=date], .note-form input[type=text] { background: var(--card); font-size: .9rem; padding: .55rem .75rem; }
 input::placeholder, textarea::placeholder { color: var(--soft); opacity: .7; }
 textarea { resize: vertical; }
 .auth label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .4rem; }
@@ -90,7 +91,7 @@ textarea { resize: vertical; }
 .mode-toggle { display: inline-flex; gap: .45rem; align-items: center; font-size: .92rem; cursor: pointer; }
 .mode-toggle input { accent-color: var(--accent); }
 
-.grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 1.2rem; margin-top: 1.1rem; align-items: start; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.2rem; margin-top: 1.1rem; align-items: start; }
 .chat { order: 2; } .notes-panel { order: 1; }
 
 /* chat */
@@ -131,8 +132,7 @@ textarea { resize: vertical; }
 .notes-panel > .fine { margin-top: .3rem; }
 .note-form { display: grid; gap: .45rem; margin: 1rem 0 .4rem; padding: 1rem; border-radius: 20px; background: var(--paper); border: 1px solid var(--line); }
 .note-form label { font-weight: 600; font-size: .95rem; }
-.note-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-.note-form select, .ingest-form select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .5rem .7rem; width: 100%; }
+.note-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .55rem; }
 .ingest-box { margin: .75rem 0; padding: .85rem 1rem; border-radius: 20px; background: var(--paper); border: 1px solid var(--line); }
 .ingest-box summary { cursor: pointer; font-weight: 600; font-size: .92rem; }
 .ingest-form { display: grid; gap: .5rem; margin-top: .75rem; }
