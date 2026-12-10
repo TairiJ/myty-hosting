@@ -12,6 +12,7 @@
 - ⚡ **[Agile Workflow & Commit Conventions](docs/AGILE_WORKFLOW.md):** Atomic issue INVEST criteria, Conventional Commits standard, and promotion lifecycle.
 - 🧭 **[Hosting Strategy (ADR)](docs/HOSTING_STRATEGY.md):** Architectural Decision Record evaluating DigitalOcean Droplet vs. GitHub Pages.
 - 📋 **[Product Backlog](docs/BACKLOG.md):** Ready-to-implement atomic user stories formatted for GitHub Issues.
+- 🧠 **[RAG Project Blueprint](docs/RAG_BLUEPRINT.md):** Local-first Interpersonal Communication & Context RAG: data pipeline, retrieval strategy, privacy model, and build phases.
 
 ---
 

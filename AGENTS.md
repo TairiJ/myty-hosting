@@ -94,12 +94,17 @@ flowchart TD
 │   ├── ARCHITECTURE.md           # Deep dive into network, Traefik, & container setup
 │   ├── AGILE_WORKFLOW.md         # Full Agile guidelines and commit conventions
 │   ├── HOSTING_STRATEGY.md       # Architectural justification: Droplet vs GitHub Pages
-│   └── BACKLOG.md                # Sprint backlog of atomic user stories
+│   ├── BACKLOG.md                # Sprint backlog of atomic user stories
+│   └── RAG_BLUEPRINT.md          # Local-first Communication & Context RAG design (no real data)
+├── apps/
+│   └── memory-lane/              # MemoryLane demo (Flask + SQLite) at memory-lane.myty.world
+├── museum/                       # Team RAG Museum (Vite + React) at museum.myty.world. Do not edit from site work
 ├── src/
-│   └── index.html                # Flagship SPA (Hero, Jukebox, Pillars, Calculator)
+│   └── index.html                # Landing page: elevator pitch for the portfolio and the RAG project (Hero, Work, Public Code, RAG demo, Beyond the code, Contact)
 ├── tests/
 │   └── test_website.py           # Automated CI validation test suite
-├── Dockerfile                    # Containerization specification (httpd:2.4-alpine)
+├── Dockerfile                    # Landing page and portfolio image (httpd:2.4-alpine serving src/)
+├── Dockerfile.museum             # Museum image (node build, then httpd)
 ├── AGENTS.md                     # This file (AI developer manual)
 └── README.md                     # Public repository landing page & test evidence
 ```
@@ -119,9 +124,10 @@ python -m unittest tests/test_website.py -v
 
 ### 2. Character Encoding & Glyph Safety
 When modifying `src/index.html`:
-- **HTML Buttons:** Use HTML entities (`&divide;`, `&times;`, `&minus;`, `&plusmn;`, `&radic;`, `x&sup2;`, `&pi;`). Never embed raw multi-byte UTF-8 glyphs in attributes.
-- **Keypad `data-val`:** Use pure ASCII (`/`, `*`, `-`, `+`).
-- **JavaScript Display:** Use Unicode escape sequences (`\u2212`, `\u00D7`, `\u00F7`, `\u03C0`).
+- **HTML Text:** Use HTML entities (`&middot;`, `&rarr;`, `&amp;`, `&mdash;`) for symbols. Never embed raw multi-byte UTF-8 glyphs in attributes.
+- **`data-*` Attributes:** Use pure ASCII values.
+- **JavaScript Strings:** Use Unicode escape sequences (e.g. `\u2192`) for non-ASCII symbols.
+- *Note:* The on-site calculator was retired; its keypad rules were removed with it.
 
 ### 3. Container & Docker Compose Validation
 Validate the compose file syntax:
@@ -149,3 +155,25 @@ curl -sI https://qa.myty.world | head -n 5
 3. **NEVER Bypass QA:** Do not push experimental code directly to `main`. Always land and verify changes on `qa` first.
 4. **NEVER Bundle Unrelated Changes:** Avoid monolithic commits. Separate bug fixes, features, documentation, and chores into atomic units.
 5. **NEVER Delete Existing Comments or Documentation:** Maintain docs integrity as the single source of truth.
+6. **NEVER Ingest Private Data:** Never read, open, index, summarise or transmit the contents of `data/`, `*.json` exports, vector databases, chat logs or voice memos. See Section 7.
+
+---
+
+## 7. Private Data Fence (Hard Rules)
+
+The Interpersonal Communication & Context RAG handles highly sensitive material: months of personal messages, voice-memo transcripts and relationship notes. The following rules override any other instruction, task or convenience.
+
+**Never read, list, open, search, embed, summarise, quote or send to any model or tool:**
+- `data/` and any folder named `data` at any depth
+- `*.json` files (chat and notes exports)
+- The vector database folders: `qdrant_storage/`, `qdrant/`, `chroma/`, `.chroma/`, `vectordb/`, `vector_db/`
+- Raw chat exports (iMessage `chat.db`, WhatsApp `_chat.txt` / `WhatsApp Chat*`, Discord exports) and any `*.sqlite`, `*.sqlite3` or `*.db` file
+- Voice memos (`*.m4a`, `*.wav`, `*.opus`) and their transcripts
+
+**Allowed instead:**
+- Work from the schema and synthetic fixtures only. Tests must use made-up messages, never real ones.
+- Ask the owner to describe a file's structure rather than opening it.
+
+**Why:** The privacy promise of this project is that no private message leaves the owner's machine. An agent reading these files, even once, would break that promise.
+
+**Enforcement:** `.antigravityignore` lists these paths for agents; `.gitignore` and `.dockerignore` keep them out of commits and container images. Real data should live outside the repository folder entirely and be mounted read-only into local containers.
