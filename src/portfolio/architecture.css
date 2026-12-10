@@ -157,10 +157,9 @@ nav {
 .hero {
     min-height: 100vh;
     display: flex;
-.hero {
     overflow-x: hidden;
     align-items: center;
-    padding-top: 10vh;
+    padding: clamp(5.5rem, 11vh, 7.5rem) 0 2.5rem;
 }
 
 .hero-grid {
@@ -181,12 +180,13 @@ nav {
 
 .hero-main h1 {
     font-family: var(--font-serif);
-    font-size: clamp(2.5rem, 6vw, 6.2rem);
-    line-height: 0.92;
+    font-size: clamp(2.1rem, 4.6vw, 4.8rem);
+    line-height: 0.94;
     letter-spacing: -0.04em;
     font-weight: 800;
     position: relative;
     z-index: 10;
+    margin-bottom: 1.4rem;
 }
 
 .hero-main .word {
@@ -209,8 +209,8 @@ nav {
 }
 
 .personality-blob {
-    width: min(420px, 30vw);
-    height: min(420px, 30vw);
+    width: min(350px, 26vw);
+    height: min(350px, 26vw);
     background: var(--color-primary);
     border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
     animation: morph 8s ease-in-out infinite;
@@ -226,7 +226,7 @@ nav {
 
 .personality-blob .potential-text {
     font-family: var(--font-serif);
-    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-size: clamp(2.6rem, 4.2vw, 4.5rem);
     font-weight: 800;
     letter-spacing: -0.05em;
     text-transform: none;
@@ -249,23 +249,23 @@ nav {
 }
 
 .hero-side {
-    padding-left: 2vw;
+    padding-left: 1vw;
 }
 
 .hero-side .tagline {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--color-muted);
     text-transform: uppercase;
-    margin-bottom: 2rem;
+    margin-bottom: 0.85rem;
     display: block;
 }
 
 .hero-side h2 {
-    font-size: 1.5rem;
+    font-size: clamp(1.05rem, 1.45vw, 1.35rem);
     font-weight: 500;
-    line-height: 1.4;
-    margin-bottom: 3rem;
+    line-height: 1.42;
+    margin-bottom: 1.75rem;
 }
 
 /* Metrics Bar */
