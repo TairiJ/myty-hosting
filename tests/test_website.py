@@ -52,6 +52,31 @@ class WebsiteValidationTests(unittest.TestCase):
         self.assertGreaterEqual(content.count('class="repo-card"'), 2, 'Public code needs static fallback cards')
         self.assertNotIn('Loading current public projects', content)
 
+    def test_name_is_ty_and_top_of_page_has_no_music_or_barber_lines(self):
+        import re
+        content = self.html_file.read_text(encoding='utf-8')
+        self.assertNotRegex(content, r'\bTizz\b', 'The name on the page is Ty')
+        top = content[content.index('<body>'):content.index('id="work"')]
+        for word in ('barber', 'melodic', 'artist'):
+            self.assertNotIn(word, top.lower(), f'"{word}" should stay out of the top of the page for now')
+        self.assertNotIn('<figure', top, 'The hero has no photo')
+        self.assertNotIn('Barbering &amp; Style', content, 'Say hello no longer offers barbering and style')
+        self.assertIn('open.spotify.com', content)
+        self.assertIn('music.apple.com', content)
+
+    def test_menu_order(self):
+        import re
+        content = self.html_file.read_text(encoding='utf-8')
+        nav = re.search(r'<nav class="site-nav".*?</nav>', content, re.S).group(0)
+        labels = re.findall(r'<a [^>]*>([^<]+)</a>', nav)
+        self.assertEqual(labels, ['Portfolio', 'Museum', 'Work', 'Code', 'RAG app', 'Craft', 'Say hello'])
+
+    def test_alex_demo_accepts_typed_questions(self):
+        content = self.html_file.read_text(encoding='utf-8')
+        self.assertIn('id="askAlexInput"', content)
+        self.assertIn('id="kbList"', content, 'The demo lists what it knows about Alex')
+        self.assertIn('My Forward Deployed AI Engineer portfolio', content)
+
     def test_qa_environment_is_visibly_marked(self):
         content = self.html_file.read_text(encoding='utf-8')
         self.assertIn('id="qaStrip"', content)
