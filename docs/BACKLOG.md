@@ -62,7 +62,7 @@ This backlog contains atomic, prioritized user stories formatted for immediate c
 
 ### Issue #4 — `feat(jukebox): Implement multi-track selector and audio streaming preview`
 - **User Story:**
-  As a fan of Tizz's music visiting the Jukebox,  
+  As a fan of Ty's music visiting the Jukebox,  
   I want to cycle through multiple featured tracks from "Black Love Letterz",  
   So that I can preview different songs with track metadata and streaming links.
 - **Acceptance Criteria:**

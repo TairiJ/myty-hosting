@@ -20,7 +20,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from memory import recall
-from starter_kb import PERSONAS, STARTER
+from starter_kb import PERSONAS, notes_for
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
@@ -128,7 +128,10 @@ def create_app(data_dir: str | os.PathLike | None = None, testing: bool = False)
     def me():
         user = current_user()
         return jsonify(
-            personas={k: {"name": v["name"], "blurb": v["blurb"], "prompts": v["prompts"]} for k, v in PERSONAS.items()},
+            personas={
+                k: {"name": v["name"], "partner": v["partner_name"], "blurb": v["blurb"], "prompts": v["prompts"]}
+                for k, v in PERSONAS.items()
+            },
             user=None if user is None else {"username": user["username"], "persona": user["persona"]},
             persona=(user["persona"] if user else session.get("persona")),
         )
@@ -260,6 +263,13 @@ def create_app(data_dir: str | os.PathLike | None = None, testing: bool = False)
             return _err("That note isn't there.", 404)
         return jsonify(ok=True)
 
+    @app.get("/api/demo-notes")
+    def demo_notes():
+        persona = request.args.get("persona")
+        if persona not in PERSONAS:
+            return _err("Pick Jason or Lucia.", 400)
+        return jsonify(persona=persona, notes=notes_for(persona))
+
     # ---------- recall ----------
     @app.post("/api/recall")
     def do_recall():
@@ -274,11 +284,7 @@ def create_app(data_dir: str | os.PathLike | None = None, testing: bool = False)
             scope = "starter"
         items: list[dict] = []
         if scope in ("starter", "both"):
-            items += [
-                {"id": s["id"], "kind": "starter", "title": s["title"], "text": s["text"], "tags": s["tags"], "source": s["source"]}
-                for s in STARTER
-                if s["who"] in (persona, "both")
-            ]
+            items += notes_for(persona)
         if user is not None and scope in ("mine", "both"):
             rows = db().execute(
                 "SELECT id, title, body, tags, created_at FROM notes WHERE user_id = ? AND persona = ?", (user["id"], persona)
@@ -288,13 +294,27 @@ def create_app(data_dir: str | os.PathLike | None = None, testing: bool = False)
                  "tags": [t for t in r["tags"].split(",") if t], "source": "Your note", "created_at": r["created_at"]}
                 for r in rows
             ]
-        hits = recall(question, items)
+        hits = recall(_with_names(question, persona), items)
         return jsonify(persona=persona, scope=scope, signed_in=user is not None, hits=hits, searched=len(items))
 
     return app
 
 
 # ---------- helpers ----------
+_ME = re.compile(r"\b(me|my|mine|myself|us|our|we|i)\b", re.I)
+_THEM = re.compile(r"\b(she|her|hers|he|him|his|they|them|their)\b", re.I)
+
+
+def _with_names(question: str, persona: str) -> str:
+    """Let "How does she see me?" find notes: add the two names when pronouns show up."""
+    extra = []
+    if _ME.search(question):
+        extra.append(PERSONAS[persona]["name"])
+    if _THEM.search(question):
+        extra.append(PERSONAS[persona]["partner_name"])
+    return question + " " + " ".join(extra) if extra else question
+
+
 def _err(message: str, status: int):
     return jsonify(error=message), status
 

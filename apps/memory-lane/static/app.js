@@ -1,16 +1,14 @@
 (() => {
   const $ = (id) => document.getElementById(id);
-  const state = { personas: {}, persona: null, user: null, mode: 'login' };
+  const state = { personas: {}, persona: null, user: null, mode: 'login', notes: [], busy: false };
   const ORB_COLOR = { jason: 'var(--violet)', lucia: 'var(--rose)' };
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   async function api(path, method = 'GET', body) {
     const opts = { method, headers: {}, credentials: 'same-origin' };
-    if (body !== undefined) {
+    if (method !== 'GET') {
       opts.headers['Content-Type'] = 'application/json';
-      opts.body = JSON.stringify(body);
-    } else if (method !== 'GET') {
-      opts.headers['Content-Type'] = 'application/json';
-      opts.body = '{}';
+      opts.body = JSON.stringify(body === undefined ? {} : body);
     }
     let res;
     try { res = await fetch(path, opts); } catch { throw new Error('Could not reach the server. Check your connection and try again.'); }
@@ -31,7 +29,149 @@
     return n;
   }
 
-  // ---------- views ----------
+  const me = () => state.personas[state.persona];
+  const partner = () => me().partner;
+  const signed = () => Boolean(state.user);
+
+  // ---------- chat ----------
+  function scrollDown() { const t = $('thread'); t.scrollTop = t.scrollHeight; }
+
+  function say(role, ...kids) {
+    const b = el('div', { class: 'bubble ' + role });
+    for (const k of kids) b.append(k);
+    $('thread').append(b);
+    scrollDown();
+    return b;
+  }
+
+  function greeting() {
+    $('thread').replaceChildren();
+    $('resetChat').hidden = true;
+    const p = me();
+    let text;
+    if (signed()) {
+      const n = state.notes.length;
+      text = n
+        ? `Hi ${p.name}. I have ${n} of your notes about ${partner()}. Ask me anything.`
+        : `Hi ${p.name}. Your notebook about ${partner()} is empty. Add a note in the notes panel, then ask me about it.`;
+    } else {
+      text = `Hi ${p.name}. These are demo notes about ${partner()}, written from public information. Ask me anything, or tap a question below.`;
+    }
+    say('ai', el('p', { text }));
+    enableChips(true);
+  }
+
+  function enableChips(on) { for (const c of document.querySelectorAll('#promptChips .chip')) c.disabled = !on; }
+
+  function flashNote(id) {
+    const li = document.querySelector(`[data-note-id="${CSS.escape(id)}"]`);
+    if (!li) return;
+    li.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    li.classList.add('flash');
+    setTimeout(() => li.classList.remove('flash'), 1600);
+  }
+
+  function quote(h) {
+    const who = h.kind === 'mine' ? 'Your note' : 'A demo note';
+    return el('p', { text: `${who} says: “${h.text}”` });
+  }
+
+  function answerFor(data) {
+    const frag = [];
+    if (!data.hits.length) {
+      frag.push(el('p', {
+        text: signed()
+          ? `I don’t have anything about that in your notes yet. Add one in your notes panel and ask again. I’d rather say so than guess.`
+          : `I don’t have a note about that. Try one of the questions below, or sign in to add your own notes. I’d rather say so than guess.`,
+      }));
+      return frag;
+    }
+    const top = data.hits[0];
+    frag.push(quote(top));
+    const second = data.hits[1];
+    if (second && second.score >= top.score * 0.55) {
+      const p = quote(second);
+      p.textContent = 'Also related: ' + p.textContent.replace(/^(Your note|A demo note) says: /, '');
+      frag.push(p);
+    }
+    const row = el('div', { class: 'cites' });
+    for (const h of data.hits.slice(0, second && second.score >= top.score * 0.55 ? 2 : 1)) {
+      const b = el('button', { class: 'cite', type: 'button', text: h.title, 'aria-label': 'Show note: ' + h.title });
+      b.addEventListener('click', () => flashNote(h.id));
+      row.append(b);
+    }
+    frag.push(row);
+    return frag;
+  }
+
+  async function ask(question) {
+    if (state.busy) return;
+    state.busy = true;
+    $('resetChat').hidden = false;
+    say('me', el('p', { text: question }));
+    const dots = el('span', { class: 'typing', 'aria-label': 'Thinking' }, el('i'), el('i'), el('i'));
+    const bubble = say('ai', dots);
+    const scope = !signed() ? 'starter' : $('includeDemo').checked ? 'both' : 'mine';
+    try {
+      const [data] = await Promise.all([
+        api('/api/recall', 'POST', { q: question, persona: state.persona, scope }),
+        new Promise((r) => setTimeout(r, reduce ? 0 : 600)),
+      ]);
+      bubble.replaceChildren(...answerFor(data));
+    } catch (e) {
+      bubble.replaceChildren(el('p', { text: e.message }));
+    } finally {
+      state.busy = false;
+      scrollDown();
+    }
+  }
+
+  // ---------- notes panel ----------
+  function fmtDate(iso) {
+    const d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+
+  function noteItem(n, mine) {
+    const li = el('li', { class: 'note', 'data-note-id': n.id });
+    li.append(el('div', {}, el('h3', { text: n.title }), el('p', { text: n.text })));
+    if (mine) {
+      const del = el('button', { class: 'pill danger', type: 'button', text: 'Delete', 'aria-label': 'Delete note: ' + n.title });
+      del.addEventListener('click', async () => {
+        try { await api('/api/notes/' + n.rawId, 'DELETE'); await loadNotes(); greetingIfIdle(); } catch (e) { $('noteMsg').textContent = e.message; }
+      });
+      li.append(del, el('p', { class: 'meta', text: 'Saved ' + fmtDate(n.created_at) + (n.tags.length ? ' · ' + n.tags.join(', ') : '') }));
+    } else {
+      li.append(el('p', { class: 'meta', text: n.source }));
+    }
+    return li;
+  }
+
+  function greetingIfIdle() {
+    if (!document.querySelector('#thread .bubble.me')) greeting();
+  }
+
+  async function loadNotes() {
+    const list = $('notes');
+    try {
+      if (signed()) {
+        const data = await api('/api/notes?persona=' + encodeURIComponent(state.persona));
+        state.notes = data.notes.map((n) => ({ id: 'n-' + n.id, rawId: n.id, title: n.title, text: n.body, tags: n.tags, created_at: n.created_at }));
+        list.replaceChildren(...state.notes.map((n) => noteItem(n, true)));
+        $('notesEmpty').hidden = state.notes.length > 0;
+        $('notesEmpty').textContent = `Nothing here yet. Add the first thing you know about ${partner()}.`;
+      } else {
+        const data = await api('/api/demo-notes?persona=' + encodeURIComponent(state.persona));
+        state.notes = data.notes;
+        list.replaceChildren(...data.notes.map((n) => noteItem(n, false)));
+        $('notesEmpty').hidden = true;
+      }
+    } catch (e) {
+      list.replaceChildren(el('li', { class: 'none', text: e.message }));
+    }
+  }
+
+  // ---------- render ----------
   function render() {
     const picked = Boolean(state.persona);
     document.body.classList.toggle('no-persona', !picked);
@@ -40,29 +180,40 @@
     $('choose').hidden = picked;
     $('room').hidden = !picked;
     $('switchBtn').hidden = !picked;
-    $('signInBtn').hidden = Boolean(state.user);
-    $('signOutBtn').hidden = !state.user;
-    $('whoName').hidden = !state.user;
-    $('whoName').textContent = state.user ? state.user.username : '';
+    $('signInBtn').hidden = signed();
+    $('signOutBtn').hidden = !signed();
+    $('whoName').hidden = !signed();
+    $('whoName').textContent = signed() ? state.user.username : '';
+    if (!picked) return;
 
-    if (picked) {
-      const p = state.personas[state.persona];
-      $('roomTitle').textContent = p.name + '’s memory';
-      $('roomBlurb').textContent = p.blurb;
-      const orb = $('roomOrb');
-      orb.textContent = p.name[0];
-      orb.style.setProperty('--c', ORB_COLOR[state.persona]);
-      $('q').placeholder = 'Try “' + p.prompts[0] + '”';
-      const chips = $('promptChips');
-      chips.replaceChildren(...p.prompts.map((t) => el('button', { class: 'chip', type: 'button', text: t })));
-    }
+    const p = me();
+    const other = state.personas[p.partner.toLowerCase()];
+    $('switchBtn').textContent = 'Play as ' + other.name;
+    $('roomTitle').textContent = `${p.name}: ask about ${p.partner}`;
+    const orb = $('chatOrb');
+    orb.textContent = p.partner[0];
+    orb.style.setProperty('--c', ORB_COLOR[p.partner.toLowerCase()]);
+    $('chatSub').textContent = `Ask about ${p.partner}, as ${p.name}`;
+    $('q').placeholder = `Ask about ${p.partner}…`;
 
-    const signed = Boolean(state.user);
-    for (const r of document.querySelectorAll('#scope input[value=mine], #scope input[value=both]')) r.disabled = !signed;
-    if (!signed) document.querySelector('#scope input[value=starter]').checked = true;
-    $('scopeHint').hidden = signed;
-    $('nbGuest').hidden = signed;
-    $('nbUser').hidden = !signed;
+    const mode = $('modeBar');
+    mode.classList.toggle('mine', signed());
+    $('modeLabel').textContent = signed() ? `Your notes, about ${p.partner}` : `Demo notes: what ${p.name} knows about ${p.partner}`;
+    $('modeSub').textContent = signed()
+      ? 'Everything here is something you wrote. Add notes in your notes panel and ask for them back.'
+      : 'Written from public information. Sign in to switch to notes of your own.';
+    $('modeSignIn').hidden = signed();
+    $('includeWrap').hidden = !signed();
+
+    $('notesTitle').textContent = signed() ? `Your notes about ${p.partner}` : `Notes ${p.name} has about ${p.partner}`;
+    $('notesSub').textContent = signed() ? 'Only you can see these.' : 'Read-only demo notes. These are what the chat searches.';
+    $('noteForm').hidden = !signed();
+    $('noteBody').placeholder = `${p.partner} wants to ...`;
+    $('account').hidden = !signed();
+    if (!signed()) $('notesEmpty').hidden = true;
+
+    const chips = $('promptChips');
+    chips.replaceChildren(...p.prompts.map((t) => el('button', { class: 'chip', type: 'button', text: t })));
   }
 
   function showPersonaCards() {
@@ -72,95 +223,19 @@
       const orb = el('div', { class: 'orb', 'aria-hidden': 'true', text: p.name[0] });
       orb.style.setProperty('--c', ORB_COLOR[key]);
       const card = el('button', { class: 'pcard', type: 'button', 'data-persona': key },
-        orb, el('h2', { text: p.name }), el('p', { text: p.blurb }), el('span', { class: 'go', text: 'Open ' + p.name + '’s memory' }));
+        orb, el('h2', { text: `I’m ${p.name}` }), el('p', { text: p.blurb }), el('span', { class: 'go', text: `Ask about ${p.partner}` }));
       card.style.setProperty('--c', ORB_COLOR[key]);
       wrap.append(card);
     }
   }
 
-  async function choosePersona(key) {
-    try { await api('/api/persona', 'POST', { persona: key }); } catch (e) { /* guests still work client-side */ }
+  async function enter(key) {
+    try { await api('/api/persona', 'POST', { persona: key }); } catch { /* guests still work client-side */ }
     state.persona = key;
-    $('results').replaceChildren();
     render();
-    if (state.user) loadNotes();
+    await loadNotes();
+    greeting();
     $('q').focus();
-  }
-
-  // ---------- recall ----------
-  function highlight(text, matched) {
-    const frag = document.createDocumentFragment();
-    if (!matched.length) { frag.append(text); return frag; }
-    const stems = matched.filter((m) => m.length > 2);
-    for (const part of text.split(/(\b[\w']+\b)/)) {
-      const low = part.toLowerCase();
-      if (/\w/.test(part) && stems.some((s) => low.startsWith(s))) frag.append(el('mark', { text: part }));
-      else frag.append(part);
-    }
-    return frag;
-  }
-
-  function renderHits(data, question) {
-    const box = $('results');
-    box.replaceChildren();
-    if (!data.hits.length) {
-      const msg = el('p', { class: 'none' });
-      msg.append(el('strong', { text: 'Nothing in this memory matches that yet.' }),
-        document.createTextNode(state.user
-          ? ' Add a note below about it, then ask again.'
-          : ' Try different words, or sign in to add your own notes.'));
-      box.append(msg);
-      return;
-    }
-    data.hits.forEach((h, i) => {
-      const card = el('article', { class: 'hit' + (h.kind === 'mine' ? ' mine' : '') });
-      if (i === 0) card.append(el('p', { class: 'best', text: 'Closest memory' }));
-      card.append(el('h3', { text: h.title }));
-      const p = el('p');
-      p.append(highlight(h.text, h.matched));
-      card.append(p, el('span', { class: 'src', text: h.source }));
-      box.append(card);
-    });
-    box.setAttribute('aria-label', 'Memories matching ' + question);
-  }
-
-  async function recall(question) {
-    const scope = document.querySelector('#scope input:checked').value;
-    $('results').replaceChildren(el('p', { class: 'none', text: 'Looking…' }));
-    try {
-      const data = await api('/api/recall', 'POST', { q: question, persona: state.persona, scope });
-      renderHits(data, question);
-    } catch (e) {
-      $('results').replaceChildren(el('p', { class: 'none', text: e.message }));
-    }
-  }
-
-  // ---------- notes ----------
-  function fmtDate(iso) {
-    const d = new Date(iso);
-    return isNaN(d) ? '' : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-  }
-
-  async function loadNotes() {
-    if (!state.user || !state.persona) return;
-    try {
-      const data = await api('/api/notes?persona=' + encodeURIComponent(state.persona));
-      const list = $('notes');
-      list.replaceChildren(...data.notes.map(noteItem));
-      $('notesEmpty').hidden = data.notes.length > 0;
-    } catch (e) { $('noteMsg').textContent = e.message; }
-  }
-
-  function noteItem(n) {
-    const del = el('button', { class: 'pill del danger', type: 'button', text: 'Delete', 'aria-label': 'Delete note: ' + n.title });
-    del.addEventListener('click', async () => {
-      try { await api('/api/notes/' + n.id, 'DELETE'); loadNotes(); } catch (e) { $('noteMsg').textContent = e.message; }
-    });
-    const tags = n.tags.length ? ' · ' + n.tags.join(', ') : '';
-    return el('li', { class: 'note' },
-      el('div', {}, el('h3', { text: n.title }), el('p', { text: n.body })),
-      del,
-      el('p', { class: 'meta', text: 'Saved ' + fmtDate(n.created_at) + tags }));
   }
 
   // ---------- auth ----------
@@ -187,42 +262,42 @@
 
   async function afterAuth(user) {
     state.user = user;
-    if (state.persona && user.persona !== state.persona) {
-      try { await api('/api/persona', 'POST', { persona: state.persona }); } catch { /* ignore */ }
-    } else if (!state.persona) {
-      state.persona = user.persona;
-    }
+    if (!state.persona) state.persona = user.persona;
+    else if (user.persona !== state.persona) { try { await api('/api/persona', 'POST', { persona: state.persona }); } catch { /* ignore */ } }
     $('authDialog').close();
+    $('includeDemo').checked = false;
     render();
-    loadNotes();
-    $('results').replaceChildren();
+    await loadNotes();
+    greeting();
   }
 
   // ---------- wiring ----------
   function wire() {
     $('personaCards').addEventListener('click', (e) => {
       const card = e.target.closest('[data-persona]');
-      if (card) choosePersona(card.dataset.persona);
+      if (card) enter(card.dataset.persona);
     });
     $('switchBtn').addEventListener('click', () => {
-      state.persona = null;
-      $('results').replaceChildren();
-      render();
-      window.scrollTo({ top: 0 });
+      const next = me().partner.toLowerCase();
+      enter(next);
     });
     $('promptChips').addEventListener('click', (e) => {
       const chip = e.target.closest('.chip');
-      if (!chip) return;
-      $('q').value = chip.textContent;
-      recall(chip.textContent);
+      if (chip && !chip.disabled) ask(chip.textContent);
     });
     $('askForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const q = $('q').value.trim();
-      if (q) recall(q);
+      if (!q) return;
+      $('q').value = '';
+      ask(q);
+    });
+    $('resetChat').addEventListener('click', greeting);
+    $('includeDemo').addEventListener('change', () => {
+      say('ai', el('p', { text: $('includeDemo').checked ? 'I’ll search the demo notes as well as yours.' : 'Back to your notes only.' }));
     });
     $('signInBtn').addEventListener('click', () => openAuth('login'));
-    $('nbSignIn').addEventListener('click', () => openAuth('register'));
+    $('modeSignIn').addEventListener('click', () => openAuth('register'));
     $('authCancel').addEventListener('click', () => $('authDialog').close());
     $('tabLogin').addEventListener('click', () => setMode('login'));
     $('tabRegister').addEventListener('click', () => setMode('register'));
@@ -243,9 +318,9 @@
     $('signOutBtn').addEventListener('click', async () => {
       try { await api('/api/logout', 'POST'); } catch { /* ignore */ }
       state.user = null;
-      $('notes').replaceChildren();
-      $('results').replaceChildren();
       render();
+      await loadNotes();
+      greeting();
     });
     $('noteForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -256,8 +331,9 @@
           title: $('noteTitle').value, body: $('noteBody').value, tags: $('noteTags').value, persona: state.persona,
         });
         $('noteForm').reset();
-        msg.textContent = 'Saved. Ask about it above.';
-        loadNotes();
+        msg.textContent = 'Saved. Ask about it in the chat.';
+        await loadNotes();
+        greetingIfIdle();
       } catch (err) { msg.textContent = err.message; }
     });
     $('deleteAccount').addEventListener('click', async () => {
@@ -265,8 +341,9 @@
       try {
         await api('/api/account', 'DELETE');
         state.user = null;
-        $('notes').replaceChildren();
         render();
+        await loadNotes();
+        greeting();
       } catch (err) { $('noteMsg').textContent = err.message; }
     });
   }
@@ -274,17 +351,17 @@
   async function init() {
     wire();
     try {
-      const me = await api('/api/me');
-      state.personas = me.personas;
-      state.user = me.user;
-      state.persona = me.persona && me.personas[me.persona] ? me.persona : null;
+      const data = await api('/api/me');
+      state.personas = data.personas;
+      state.user = data.user;
+      state.persona = data.persona && data.personas[data.persona] ? data.persona : null;
     } catch (e) {
       $('personaCards').replaceChildren(el('p', { class: 'none', text: e.message }));
       return;
     }
     showPersonaCards();
     render();
-    if (state.user) loadNotes();
+    if (state.persona) { await loadNotes(); greeting(); }
   }
 
   init();

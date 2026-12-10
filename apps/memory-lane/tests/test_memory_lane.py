@@ -41,17 +41,37 @@ class MemoryLaneTests(unittest.TestCase):
         self.assertEqual(recall("pizza recipe", STARTER), [])
 
     # ---- guests ----
-    def test_guest_can_pick_character_and_recall_starter(self):
+    def test_guest_playing_jason_asks_about_lucia(self):
         self.assertEqual(self.c.post("/api/persona", json={"persona": "jason"}).status_code, 200)
-        r = self.c.post("/api/recall", json={"q": "what does he want", "persona": "jason"}).get_json()
+        r = self.c.post("/api/recall", json={"q": "Why was Lucia in prison?", "persona": "jason"}).get_json()
         self.assertEqual(r["scope"], "starter")
         self.assertFalse(r["signed_in"])
-        self.assertTrue(r["hits"])
+        self.assertEqual(r["hits"][0]["id"], "s-lucia-1")
         self.assertTrue(all(h["kind"] == "starter" for h in r["hits"]))
 
-    def test_guest_gets_only_chosen_character(self):
-        r = self.c.post("/api/recall", json={"q": "Cal Hampton friend", "persona": "lucia"}).get_json()
-        self.assertNotIn("s-jason-3", [h["id"] for h in r["hits"]])
+    def test_notes_are_about_the_partner_not_the_player(self):
+        as_jason = self.c.post("/api/recall", json={"q": "Cal Hampton friend", "persona": "jason"}).get_json()
+        self.assertNotIn("s-jason-3", [h["id"] for h in as_jason["hits"]])
+        as_lucia = self.c.post("/api/recall", json={"q": "Cal Hampton friend", "persona": "lucia"}).get_json()
+        self.assertEqual(as_lucia["hits"][0]["id"], "s-jason-3")
+
+    def test_demo_notes_list_matches_what_recall_searches(self):
+        notes = self.c.get("/api/demo-notes?persona=jason").get_json()["notes"]
+        ids = {n["id"] for n in notes}
+        self.assertIn("s-lucia-1", ids)
+        self.assertNotIn("s-jason-1", ids)
+        self.assertEqual(self.c.get("/api/demo-notes?persona=nobody").status_code, 400)
+
+    def test_pronouns_find_the_right_note_and_read_as_you(self):
+        r = self.c.post("/api/recall", json={"q": "How does she see me?", "persona": "jason"}).get_json()
+        self.assertEqual(r["hits"][0]["id"], "s-lucia-3")
+        self.assertIn("a life with you", r["hits"][0]["text"])
+
+    def test_every_suggested_prompt_gets_an_answer(self):
+        for who, persona in PERSONAS.items():
+            for prompt in persona["prompts"]:
+                r = self.c.post("/api/recall", json={"q": prompt, "persona": who}).get_json()
+                self.assertTrue(r["hits"], f"{who}: no answer for {prompt!r}")
 
     def test_guest_cannot_use_notes(self):
         self.assertEqual(self.c.get("/api/notes").status_code, 401)
