@@ -10,6 +10,10 @@ on:
       - main
       - qa
 
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
   packages: write
@@ -147,6 +151,9 @@ jobs:
             mkdir -p /home/deployer/app
             echo "$COMPOSE_B64" | base64 -d > /home/deployer/app/docker-compose.yml
             cd /home/deployer/app
+            docker system prune -af || true
+            df -h /
             docker compose pull --quiet "${{ steps.env.outputs.service }}" museum memory-lane
             docker compose up -d --force-recreate "${{ steps.env.outputs.service }}" museum memory-lane
+            docker image prune -f || true
             docker compose ps
