@@ -32,3 +32,6 @@ chat.db
 *.m4a
 *.wav
 *.opus
+
+# Node dependencies (rebuilt by npm ci inside the image)
+node_modules/

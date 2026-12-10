@@ -28,6 +28,7 @@ class WebsiteValidationTests(unittest.TestCase):
             self.assertIn(section_id, content, f'Landing page is missing {section_id}')
         self.assertIn('href="/portfolio/"', content, 'Landing page must link to the portfolio')
         self.assertIn('docs/RAG_BLUEPRINT.md', content, 'RAG section must link to the public blueprint')
+        self.assertIn('https://museum.myty.world', content, 'Landing page must link to the Museum')
 
     def test_rag_demo_is_interactive_and_clearly_synthetic(self):
         content = self.html_file.read_text(encoding='utf-8')
