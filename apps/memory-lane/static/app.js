@@ -146,7 +146,7 @@
     say('me', el('p', { text: question }));
     const dots = el('span', { class: 'typing', 'aria-label': 'Thinking' }, el('i'), el('i'), el('i'));
     const bubble = say('ai', dots);
-    const scope = !signed() ? 'starter' : $('includeDemo').checked ? 'both' : 'mine';
+    const scope = !signed() ? 'starter' : 'mine';
     try {
       const [data] = await Promise.all([
         api('/api/recall', 'POST', { q: question, persona: state.persona, scope }),
@@ -302,7 +302,7 @@
       ? 'Keep track of birthdays, Discord/iMessage chats, voice memos, hobbies, and all the little things about your significant other.'
       : 'Written from public information. Sign in to switch to notes of your own.';
     $('modeSignIn').hidden = signed();
-    $('includeWrap').hidden = !signed();
+    $('includeWrap').hidden = true;
     $('chatModeRow').hidden = !signed();
 
     $('notesTitle').textContent = signed() ? 'Your notes, about them' : `Notes ${p.name} has about ${p.partner}`;

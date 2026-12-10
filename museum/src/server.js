@@ -146,6 +146,19 @@ export function createAppServer({ storage, editorialApiKey = process.env.EDITORI
 
 const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isDirectRun) {
-  const port = Number(process.env.PORT || 8000); const storage = new ContentStorage();
-  ensureSeeded(storage).then(() => createAppServer({ storage }).listen(port, () => console.log(`IS-373 Group Content System v${RELEASE_VERSION} running at http://localhost:${port}`))).catch((error) => { console.error('Failed to start server:', error); process.exit(1); });
+  const port = Number(process.env.PORT || 8000);
+  const storage = new ContentStorage();
+  storage.initSchema()
+    .then(() => {
+      createAppServer({ storage }).listen(port, '0.0.0.0', () => {
+        console.log(`IS-373 Group Content System v${RELEASE_VERSION} running at http://0.0.0.0:${port}`);
+      });
+      ensureSeeded(storage).catch((error) => {
+        console.error('Background seeding warning:', error);
+      });
+    })
+    .catch((error) => {
+      console.error('Failed to start server:', error);
+      process.exit(1);
+    });
 }
