@@ -25,26 +25,26 @@ services:
       - "traefik.http.routers.qa.tls.certresolver=letsencrypt"
       - "traefik.http.services.qa.loadbalancer.server.port=80"
 
-  at-the-helm:
-    image: ${HELM_IMAGE:-ghcr.io/tairij/myty-hosting-rag:latest}
-    container_name: at-the-helm
+  memory-lane:
+    image: ${MEMORY_LANE_IMAGE:-ghcr.io/tairij/myty-hosting-memory-lane:latest}
+    container_name: memory-lane
     restart: unless-stopped
     networks:
       - hosting-web
     volumes:
-      - helm-data:/app/data
+      - memory-lane-data:/app/data
     environment:
-      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
-      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      # Optional. If unset, the app creates and keeps its own secret in the data volume.
+      - MEMORY_LANE_SECRET=${MEMORY_LANE_SECRET:-}
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.at-the-helm.rule=Host(`rag.myty.world`)"
-      - "traefik.http.routers.at-the-helm.entrypoints=websecure"
-      - "traefik.http.routers.at-the-helm.tls.certresolver=letsencrypt"
-      - "traefik.http.services.at-the-helm.loadbalancer.server.port=8000"
+      - "traefik.http.routers.memory-lane.rule=Host(`memory-lane.myty.world`)"
+      - "traefik.http.routers.memory-lane.entrypoints=websecure"
+      - "traefik.http.routers.memory-lane.tls.certresolver=letsencrypt"
+      - "traefik.http.services.memory-lane.loadbalancer.server.port=8000"
 
 volumes:
-  helm-data:
+  memory-lane-data:
 
 networks:
   hosting-web:

@@ -14,7 +14,7 @@ acme*.json
 *.htpasswd
 secrets/
 *.tar.gz
-apps/at-the-helm/data/
+apps/memory-lane/data/
 
 # ── Private data fence (public repo: never commit personal data) ──
 data/

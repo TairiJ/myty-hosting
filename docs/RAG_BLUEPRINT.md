@@ -1,9 +1,9 @@
 # Project Blueprint — Interpersonal Communication & Context RAG
 
 > **Status:** Blueprint (Part 1). No private data is stored in this repository and none may be added. See [AGENTS.md, Section 7](../AGENTS.md#7-private-data-fence-hard-rules).
-> **Working name:** *Common Thread* (a placeholder; change it in one pass with find-and-replace).
-> **Replaces:** the "At The Helm" RAG studio.
-> **Where it runs:** the real app runs **only on your own machine**. Anything shown publicly at `rag.myty.world` is a demo built on made-up, synthetic conversations.
+> **Working name:** *MemoryLane*.
+> **Replaces:** the retired "At The Helm" RAG studio.
+> **Where it runs:** the real app runs **only on your own machine**. Anything shown publicly at `memory-lane.myty.world` is a demo built on public, non-private data (starter knowledge about two fictional game characters plus whatever notes a visitor chooses to type in).
 
 ---
 
@@ -147,5 +147,5 @@ Every chunk carries the fields below, so a question can filter before it searche
 
 - Which chat platform comes first (iMessage, WhatsApp or Discord)?
 - Which Ollama model fits the hardware that will run it?
-- Should `rag.myty.world` host a public demo with synthetic data, or stay offline until the real app is ready? (Putting real data on the Droplet would weaken the local-first promise.)
+- ~~Should the public subdomain host a demo?~~ Decided: yes. `memory-lane.myty.world` hosts a demo with a Jason/Lucia starter knowledge base and sign-in. The real, private app still never runs on the Droplet.
 - What is the final product name?
