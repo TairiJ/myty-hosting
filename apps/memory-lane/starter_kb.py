@@ -14,12 +14,17 @@ SOURCE_T2 = "Trailer 2 (May 2025)"
 SOURCE_PRESS = "Press coverage"
 SOURCE_OPEN = "Open question"
 
-# who: "jason", "lucia" or "both" (shown to either character)
+# who: whose note it is ABOUT: "jason", "lucia" or "both".
+# In the demo you play one character and see the notes about your partner, so
+# Jason sees the "lucia" and "both" notes, and Lucia sees "jason" and "both".
+# seen_by: optional wording for the viewer, so a note reads "you" instead of the
+# viewer's own name. The original wording is still used for searching.
 STARTER = [
     # --- Jason ---
     dict(id="s-jason-1", who="jason", source=SOURCE_BIO, title="What Jason wants",
          text="Jason wants an easier life, but he keeps getting pulled back into crime. He hopes to make a fresh start with Lucia.",
-         tags=["motive", "future"]),
+         tags=["motive", "future", "see", "view"],
+         seen_by={"lucia": dict(title='What Jason wants', text='Jason wants an easier life, but he keeps getting pulled back into crime. He hopes to make a fresh start with you.')}),
     dict(id="s-jason-2", who="jason", source=SOURCE_BIO, title="Jason's past work",
          text="Before the story begins, Jason worked for local drug runners in the Leonida Keys.",
          tags=["past", "crime", "keys"]),
@@ -31,7 +36,8 @@ STARTER = [
          tags=["home", "housing", "smuggler"]),
     dict(id="s-jason-5", who="jason", source=SOURCE_T2, title="Waiting at the gate",
          text="Trailer 2 shows Jason waiting for Lucia when she is released from prison, which suggests the two already know each other well.",
-         tags=["release", "prison", "partner"]),
+         tags=["release", "prison", "partner", "see", "view"],
+         seen_by={"lucia": dict(title='Waiting at the gate', text='Trailer 2 shows Jason waiting for you when you are released from prison, which suggests the two of you already know each other well.')}),
     # --- Lucia ---
     dict(id="s-lucia-1", who="lucia", source=SOURCE_BIO, title="Why Lucia was in prison",
          text="Lucia was locked up in Leonida Penitentiary after fighting to protect her family. Luck is what got her out.",
@@ -41,13 +47,15 @@ STARTER = [
          tags=["motive", "mother", "future", "liberty city"]),
     dict(id="s-lucia-3", who="lucia", source=SOURCE_BIO, title="A way out",
          text="Rockstar's bio frames a life with Jason as Lucia's possible way out.",
-         tags=["partner", "future"]),
+         tags=["partner", "future", "see", "view", "feel"],
+         seen_by={"jason": dict(title='A way out', text="Rockstar's bio frames a life with you as Lucia's possible way out.")}),
     dict(id="s-lucia-4", who="lucia", source=SOURCE_T1, title="The courthouse line",
          text="Trailer 1 shows Lucia in a courthouse or custody scene with a line about serving her time.",
          tags=["prison", "court", "past"]),
     dict(id="s-lucia-5", who="lucia", source=SOURCE_T2, title="Walking free",
          text="Trailer 2 opens with Lucia's release from prison, then moves on to the two of them out in the world.",
-         tags=["release", "prison"]),
+         tags=["release", "prison"],
+         seen_by={"jason": dict(title='Walking free', text="Trailer 2 opens with Lucia's release from prison, then moves on to the two of you out in the world.")}),
     # --- Both ---
     dict(id="s-both-1", who="both", source=SOURCE_BIO, title="Two outsiders who rely on each other",
          text="Rockstar describes Jason and Lucia as outsiders who depend on each other. Their lives are already hard before an easy score goes wrong.",
@@ -81,20 +89,45 @@ STARTER = [
 PERSONAS = {
     "jason": {
         "name": "Jason",
-        "blurb": "Wants an easier life. Keeps getting pulled back in.",
+        "partner": "lucia",
+        "partner_name": "Lucia",
+        "blurb": "You're Jason. Ask what you know about Lucia.",
         "prompts": [
-            "What does Jason want?",
-            "Who are his friends?",
-            "Where does he stay?",
+            "Why was Lucia in prison?",
+            "What is her plan?",
+            "How does she see me?",
+            "Is it romance?",
         ],
     },
     "lucia": {
         "name": "Lucia",
-        "blurb": "Fought for her family. Following her mother's plan.",
+        "partner": "jason",
+        "partner_name": "Jason",
+        "blurb": "You're Lucia. Ask what you know about Jason.",
         "prompts": [
-            "Why was Lucia in prison?",
-            "What is her plan?",
-            "How does she see Jason?",
+            "What does Jason want?",
+            "Who are his friends?",
+            "Where does he stay?",
+            "Is it romance?",
         ],
     },
 }
+
+
+def notes_for(viewer: str) -> list[dict]:
+    """The demo notes the viewer has about their partner."""
+    partner = PERSONAS[viewer]["partner"]
+    out = []
+    for n in STARTER:
+        if n["who"] not in (partner, "both"):
+            continue
+        seen = n.get("seen_by", {}).get(viewer, {})
+        out.append({
+            "id": n["id"], "kind": "starter",
+            "title": seen.get("title", n["title"]),
+            "text": seen.get("text", n["text"]),
+            "tags": n["tags"], "source": n["source"],
+            # Original wording keeps names searchable ("Jason", "Lucia").
+            "search": f"{n['title']} {n['text']}",
+        })
+    return out

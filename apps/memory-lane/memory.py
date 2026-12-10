@@ -97,7 +97,7 @@ def recall(question: str, items: list[dict], limit: int = 4) -> list[dict]:
     q = tokens(question)
     if not q or not items:
         return []
-    doc_tokens = [tokens(f"{i['title']} {i['text']} {' '.join(i.get('tags', []))}") for i in items]
+    doc_tokens = [tokens(f"{i['title']} {i['text']} {i.get('search', '')} {' '.join(i.get('tags', []))}") for i in items]
     words = _bm25(q, doc_tokens)
     q_groups = _group_tokens(q)
     groups = _bm25(q_groups, [_group_tokens(d) for d in doc_tokens])

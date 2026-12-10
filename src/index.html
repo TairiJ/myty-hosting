@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tizz | myty.world &middot; Forward Deployed AI Engineer, Artist &amp; Creator</title>
-  <meta name="description" content="Tairi &ldquo;Tizz&rdquo; Johnson: Forward Deployed AI engineer, melodic artist and master barber. Portfolio, a private RAG assistant in design, and a site that runs on its own server.">
+  <title>Ty | myty.world &middot; Forward Deployed AI Engineer</title>
+  <meta name="description" content="Tairi &ldquo;Ty&rdquo; Johnson: Forward Deployed AI engineer. My portfolio, a team knowledge museum, a private RAG assistant in design, and a site that runs on its own server.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -119,20 +119,13 @@
 
     /* ── Hero ────────────────────────────── */
     .hero {
-      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-      gap: clamp(2rem, 6vw, 5.5rem); align-items: center;
+      display: grid; grid-template-columns: minmax(0, 1fr);
       padding-block: clamp(2.5rem, 7vw, 6rem) clamp(3.5rem, 7vw, 6rem);
     }
-    .hero h1 { max-width: 12ch; }
+    .hero h1 { max-width: 14ch; font-size: clamp(3rem, 8.5vw, 6.2rem); }
+    .hero .lede { max-width: 46rem; }
     .hero .lede { margin-top: 1.5rem; }
     .hero-proof { margin-top: 2.25rem; padding-left: 18px; border-left: 3px solid var(--violet); max-width: 34rem; }
-    .arch { position: relative; justify-self: end; width: min(100%, 400px); }
-    .arch img {
-      width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 42% 40%;
-      border-radius: 50% 50% 22px 22px / 34% 34% 22px 22px;
-      box-shadow: 0 30px 60px -28px rgba(27, 22, 38, 0.55);
-    }
-    .arch figcaption { margin-top: 12px; font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--slate); }
     .hero-in { animation: settle .9s cubic-bezier(.2, .7, .2, 1) both; }
     .hero-in.d2 { animation-delay: .12s; }
     .hero-in.d3 { animation-delay: .24s; }
@@ -239,6 +232,16 @@
     .reset { align-self: flex-start; background: none; border: none; color: var(--berry); font-weight: 700; font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
     .reset[hidden] { display: none; }
 
+    .kb { padding: 0 22px; border-bottom: 1px solid rgba(74, 35, 64, 0.1); font-size: 0.88rem; }
+    .kb summary { cursor: pointer; padding: 10px 0; color: var(--berry); font-weight: 600; }
+    .kb ul { list-style: none; max-height: 190px; overflow-y: auto; padding-bottom: 12px; display: grid; gap: 8px; }
+    .kb li b { display: block; font-size: 0.78rem; color: #7B5570; }
+    .kb li span { display: block; }
+    .ask-alex { display: flex; gap: 8px; padding: 0 16px 18px; }
+    .ask-alex input { flex: 1; min-width: 0; font: inherit; font-size: 0.92rem; color: var(--plum); background: #fff; border: 1.5px solid rgba(138, 43, 84, 0.35); border-radius: 999px; padding: 10px 16px; }
+    .ask-alex button { border: 0; border-radius: 999px; background: var(--berry); color: #fff; font-weight: 700; padding: 10px 18px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
     /* ── Night: craft, recent, contact ───── */
     .night { background: var(--night); color: var(--moon); }
     .night h2, .night h3 { color: #fff; }
@@ -311,15 +314,15 @@
 
   <header class="site-header">
     <div class="wrap nav-row">
-      <a class="wordmark" href="#top" aria-label="Tizz, back to top">tizz<span>.</span></a>
+      <a class="wordmark" href="#top" aria-label="Ty, back to top">ty<span>.</span></a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
       <nav class="site-nav" id="siteNav" aria-label="Main">
         <a href="/portfolio/">Portfolio</a>
-        <a href="#rag">RAG app</a>
         <a href="https://museum.myty.world" target="_blank" rel="noopener">Museum</a>
         <a href="#work">Work</a>
-        <a href="#craft">Craft</a>
         <a href="#code">Code</a>
+        <a href="#rag">RAG app</a>
+        <a href="#craft">Craft</a>
         <a class="nav-cta" href="#contact">Say hello</a>
       </nav>
     </div>
@@ -330,17 +333,14 @@
     <section class="wrap hero" id="top" aria-labelledby="hero-title">
       <div>
         <h1 id="hero-title" class="hero-in">Systems built with style and intention.</h1>
-        <p class="lede hero-in d2">I&rsquo;m Tairi &ldquo;Tizz&rdquo; Johnson, a Forward Deployed AI engineer, melodic artist and master barber. I build for everyone who touches the work, from the person using it to the admin running it.</p>
+        <p class="lede hero-in d2">I&rsquo;m Tairi &ldquo;Ty&rdquo; Johnson, a Forward Deployed AI engineer. I build for everyone who touches the work, from the person using it to the admin running it.</p>
         <div class="btn-row hero-in d3">
           <a class="btn btn-solid" href="/portfolio/">Read the portfolio</a>
+          <a class="btn btn-ghost" href="https://museum.myty.world" target="_blank" rel="noopener">Walk the museum</a>
           <a class="btn btn-ghost" href="#rag">Meet MemoryLane</a>
         </div>
         <p class="hero-proof small hero-in d3">This page runs on a server I set up myself. Traefik handles HTTPS, and GitHub Actions tests every change on QA before it reaches production.</p>
       </div>
-      <figure class="arch hero-in d2">
-        <img src="portfolio/assets/night-vibe.jpg" width="1024" height="682" alt="Tizz smiling at golden hour, with a lake and trees behind him">
-        <figcaption>Golden hour, last summer.</figcaption>
-      </figure>
     </section>
 
     <!-- THE SHORT VERSION -->
@@ -357,7 +357,7 @@
         </div>
         <div class="ledger-row">
           <dt>I design for the person in the chair.</dt>
-          <dd>Music and barbering taught me pacing, detail, and how it feels to be on the receiving end. I bring that to every interface.</dd>
+          <dd>I watch how people actually use what I build, then fix whatever gets in their way. That care goes into every interface.</dd>
         </div>
       </dl>
     </section>
@@ -370,9 +370,9 @@
       <ul class="work-list">
         <li class="work-item">
           <a class="work-link" href="/portfolio/">
-            <h3>Forward Deployed AI portfolio</h3>
-            <p>A full case for FDE roles: research on C3 AI, NYU IT and Norstella postings, plus project case studies, including Knowledge Proctor, which is still in progress.</p>
-            <span class="work-meta">Case studies and role research</span>
+            <h3>My Forward Deployed AI Engineer portfolio</h3>
+            <p>This is my portfolio for Forward Deployed AI Engineer roles. It lines up what C3 AI, NYU IT and Norstella ask for with work I have already built and shipped: a self-hosted deployment pipeline, retrieval apps that cite their sources, and OmniFit. Knowledge Proctor is still in progress.</p>
+            <span class="work-meta">Role research and proof of work</span>
             <svg class="work-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </a>
         </li>
@@ -441,7 +441,7 @@
             <p><strong>It stays on your device.</strong> Your messages are never uploaded, and no model outside your own machine ever sees them.</p>
           </div>
           <p class="rag-foot"><a class="btn btn-ghost" href="https://memory-lane.myty.world" target="_blank" rel="noopener">Open the live demo</a></p>
-          <p class="small rag-foot">The live demo lets you pick Jason or Lucia from GTA 6, search what&rsquo;s publicly known about them, then sign in to add and recall your own notes. The real app is still in design: the <a href="https://github.com/TairiJ/myty-hosting/blob/main/docs/RAG_BLUEPRINT.md" target="_blank" rel="noopener">blueprint is public</a>, and the phone below uses made-up messages.</p>
+          <p class="small rag-foot">In the live demo you are Jason or Lucia, and you ask about your partner from the notes you have on them. Sign in and it switches to your own notes. The real app is still in design: the <a href="https://github.com/TairiJ/myty-hosting/blob/main/docs/RAG_BLUEPRINT.md" target="_blank" rel="noopener">blueprint is public</a>, and the phone below uses made-up messages.</p>
         </div>
 
         <div class="phone" role="group" aria-label="Interactive demo with made-up messages">
@@ -449,6 +449,10 @@
             <strong>MemoryLane</strong>
             <span>Demo with made-up messages. &ldquo;Alex&rdquo; is not a real person.</span>
           </div>
+          <details class="kb">
+            <summary>What it knows about Alex (<span id="kbCount">10</span> notes)</summary>
+            <ul id="kbList"></ul>
+          </details>
           <div class="thread" id="thread" aria-live="polite" tabindex="0" aria-label="Demo conversation">
             <p class="thread-empty" id="threadEmpty">Pick a question below to see how it answers.</p>
           </div>
@@ -459,6 +463,11 @@
             <button class="chip" type="button" data-case="draft">Help me reply after a stressful Tuesday</button>
             <button class="reset" type="button" id="resetDemo" hidden>Start over</button>
           </div>
+          <form class="ask-alex" id="askAlex" autocomplete="off">
+            <label class="sr" for="askAlexInput">Ask about Alex</label>
+            <input id="askAlexInput" type="text" maxlength="200" placeholder="Or ask your own question about Alex">
+            <button type="submit">Send</button>
+          </form>
         </div>
       </div>
     </section>
@@ -517,7 +526,7 @@
         <div class="contact-grid">
           <div>
             <h2 id="contact-title">Say hello.</h2>
-            <p class="lede" style="margin-top: 1.1rem;">Hiring for a Forward Deployed role, planning a cloud project, booking music or a cut? Tell me what you have in mind and I&rsquo;ll get back to you.</p>
+            <p class="lede" style="margin-top: 1.1rem;">Hiring for a Forward Deployed role, planning a cloud project, or booking music? Tell me what you have in mind and I&rsquo;ll get back to you.</p>
             <ul class="socials">
               <li><a href="https://github.com/TairiJ" target="_blank" rel="noopener">GitHub</a></li>
               <li><a href="https://www.linkedin.com/in/tairi-johnson/" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -533,7 +542,6 @@
               <div class="pill-row" id="pillRow">
                 <button class="pill" type="button" aria-pressed="true" data-type="Cloud &amp; DevOps">Cloud and DevOps</button>
                 <button class="pill" type="button" aria-pressed="false" data-type="Creative &amp; Music">Creative and music</button>
-                <button class="pill" type="button" aria-pressed="false" data-type="Barbering &amp; Style">Barbering and style</button>
                 <button class="pill" type="button" aria-pressed="false" data-type="General">Something else</button>
               </div>
             </fieldset>
@@ -547,7 +555,7 @@
 
       <footer class="site-footer">
         <div class="wrap footer-row">
-          <span>&copy; 2026 Tizz &middot; myty.world</span>
+          <span>&copy; 2026 Ty &middot; myty.world</span>
           <span>Hosted on Ubuntu 24.04 with Docker &amp; Traefik</span>
         </div>
       </footer>
@@ -638,7 +646,24 @@
         });
       }
 
-      // RAG demo: made-up messages only.
+      // RAG demo: made-up messages only. Same idea as the live MemoryLane demo:
+      // keyword search (BM25) plus a short list of related words, no model.
+      var NOTES = [
+        { id: 'n1', who: 'Alex', label: 'Mar 3, 9:42 pm', text: 'I’m fine, just tired. Can we do plans another time?', note: 'Right after you suggested Saturday dinner.' },
+        { id: 'n2', who: 'Alex', label: 'Mar 9, 8:15 pm', text: 'Honestly just tired lol. Long week and my family is coming up.', note: 'Four days before the family visit.' },
+        { id: 'n3', who: 'Alex', label: 'Today, 6:03 pm', text: 'I’m fine, just tired.', note: 'After you mentioned weekend plans.' },
+        { id: 'n4', who: 'You', label: 'Oct 12, 7:20 pm', text: 'So dishes are yours on weekdays, laundry’s mine, weekends we split?', note: 'Your proposal.' },
+        { id: 'n5', who: 'Alex', label: 'Oct 12, 7:24 pm', text: 'Deal. Let’s check back in January.', note: 'Their reply.' },
+        { id: 'n6', who: 'Your notes', label: 'Oct 12, note', text: 'Chores: dishes (Alex, weekdays), laundry (me), weekends shared. Revisit in January.', note: 'Saved the same evening.' },
+        { id: 'n7', who: 'Your notes', label: 'Birthday and loves', text: 'Alex’s birthday is June 14. Loves dumplings, quiet bookstores and anything with a lighthouse on it.', note: 'Saved in your notes.' },
+        { id: 'n8', who: 'Your notes', label: 'When Alex is upset', text: 'When Alex is upset they want an hour alone first, then a call. Long text threads make it worse.', note: 'Saved after the November argument.' },
+        { id: 'n9', who: 'Alex', label: 'Apr 2, 7:30 pm', text: 'Thanks for checking in. A walk tonight would be nice, nothing heavy.', note: 'A check-in that landed well.' },
+        { id: 'n10', who: 'Your notes', label: 'Family visits', text: 'Alex’s mom, Dana, visits in March. Alex gets stressed beforehand and cleans a lot.', note: 'Saved in your notes.' },
+        { id: 'n11', who: 'You', label: 'Your style', text: 'ok i’m outside, no rush, take your time', note: 'Short, lowercase, reassuring.' },
+        { id: 'n12', who: 'You', label: 'Your style', text: 'ugh that sounds exhausting. proud of you for getting through it', note: 'Warm, informal, no formal phrasing.' }
+      ];
+      function byId(id) { for (var i = 0; i < NOTES.length; i++) { if (NOTES[i].id === id) return NOTES[i]; } }
+
       var CASES = {
         subtext: {
           q: 'They texted “I’m fine, just tired” after I brought up weekend plans. Is this a pattern?',
@@ -646,11 +671,7 @@
             'This looks closer to March than to ordinary tiredness. In the three weeks before the family visit, four of five “just tired” texts came right after a plan was suggested, and a quiet evening helped each time.',
             'That is a pattern across five messages, not a certainty. A low-effort option they can say yes to is the safest next step.'
           ],
-          cites: [
-            { label: 'Mar 3, 9:42 pm', who: 'Alex', text: 'I’m fine, just tired. Can we do plans another time?', note: 'Right after you suggested Saturday dinner.' },
-            { label: 'Mar 9, 8:15 pm', who: 'Alex', text: 'Honestly just tired lol. Long week and my family is coming up.', note: 'Four days before the family visit.' },
-            { label: 'Today, 6:03 pm', who: 'Alex', text: 'I’m fine, just tired.', note: 'After you mentioned weekend plans.' }
-          ]
+          cites: ['n1', 'n2', 'n3']
         },
         agreement: {
           q: 'We’re arguing about chores again. What exactly did we agree in October?',
@@ -658,33 +679,105 @@
             'On October 12 you settled on this split: Alex does dishes on weekdays, you do laundry, and weekends are shared. You both said you would revisit it in January.',
             'Here are the original words, so you are both working from the same page.'
           ],
-          cites: [
-            { label: 'Oct 12, 7:20 pm', who: 'You', text: 'So dishes are yours on weekdays, laundry’s mine, weekends we split?', note: 'Your proposal.' },
-            { label: 'Oct 12, 7:24 pm', who: 'Alex', text: 'Deal. Let’s check back in January.', note: 'Their reply.' },
-            { label: 'Oct 12, note', who: 'Your notes', text: 'Chores: dishes (Alex, weekdays), laundry (me), weekends shared. Revisit in January.', note: 'Saved the same evening.' }
-          ]
+          cites: ['n4', 'n5', 'n6']
         },
         draft: {
           q: 'Draft three replies that acknowledge their stress from Tuesday without sounding formal.',
-          a: [
-            'Matched to how you usually text (based on 12 of your past messages): short, lowercase and a little playful.'
-          ],
+          a: ['Matched to how you usually text (based on 12 of your past messages): short, lowercase and a little playful.'],
           drafts: [
             'hey, been thinking about tuesday. that sounded like a lot. want me to grab dinner so you don’t have to think about it?',
             'no pressure to reply. just wanted you to know i saw how stressed you were tuesday and i’m on your side',
             'tuesday sounded rough. i’m around tonight if you wanna vent, or i can just send dumb memes. your call'
           ],
-          cites: [
-            { label: 'Your style', who: 'You', text: 'ok i’m outside, no rush, take your time', note: 'Short, lowercase, reassuring.' },
-            { label: 'Your style', who: 'You', text: 'ugh that sounds exhausting. proud of you for getting through it', note: 'Warm, informal, no formal phrasing.' }
-          ]
+          cites: ['n11', 'n12']
         }
       };
+
+      // ---- tiny recall engine (mirrors apps/memory-lane/memory.py) ----
+      var STOP = 'a an and are as at be but by did do does for from had has have he her hers him his how i if in into is it its me my of on or our she so than that the their them then there they this to us was we were what when where which who whom why will with you your about tell say said alex'.split(' ');
+      var RELATED = [
+        'tired exhausted stressed stress drained rough long week',
+        'chores dishes laundry split agree agreed deal compromise revisit',
+        'birthday born june birth',
+        'love loves like likes favorite enjoy enjoys dumplings bookstores lighthouse',
+        'upset angry argument fight mad hurt',
+        'call phone talk text texts thread message messages',
+        'family mom dana visit visits parents',
+        'plans plan dinner saturday weekend',
+        'pattern habit usually often always'
+      ];
+      var GROUP = {};
+      RELATED.forEach(function (line, i) { line.split(' ').forEach(function (w) { GROUP[w] = 'g' + i; }); });
+      function stem(w) {
+        var suf = ['ing', 'ed', 'ly', 'es', 's'];
+        for (var i = 0; i < suf.length; i++) { if (w.length > suf[i].length + 2 && w.slice(-suf[i].length) === suf[i]) return w.slice(0, -suf[i].length); }
+        return w;
+      }
+      function toks(text) {
+        var out = [];
+        (text.toLowerCase().match(/[a-z0-9']+/g) || []).forEach(function (r) {
+          r = r.replace(/^'+|'+$/g, '');
+          if (r && STOP.indexOf(r) < 0) out.push(stem(r));
+        });
+        return out;
+      }
+      function groupsOf(t) {
+        var g = [];
+        t.forEach(function (w) { var x = GROUP[w] || GROUP[w + 's'] || GROUP[w + 'e'] || GROUP[w + 'ed']; if (x) g.push(x); });
+        return g;
+      }
+      function bm25(q, docs) {
+        var n = docs.length, avg = 0, df = {}, out = [];
+        docs.forEach(function (d) { avg += d.length; Object.keys(d.reduce(function (o, w) { o[w] = 1; return o; }, {})).forEach(function (w) { df[w] = (df[w] || 0) + 1; }); });
+        avg = avg / (n || 1) || 1;
+        var uq = q.filter(function (w, i) { return q.indexOf(w) === i; });
+        docs.forEach(function (d) {
+          var tf = {}, s = 0;
+          d.forEach(function (w) { tf[w] = (tf[w] || 0) + 1; });
+          uq.forEach(function (w) {
+            if (!tf[w]) return;
+            var idf = Math.log(1 + (n - df[w] + 0.5) / (df[w] + 0.5));
+            s += idf * tf[w] * 2.4 / (tf[w] + 1.4 * (0.25 + 0.75 * d.length / avg));
+          });
+          out.push(s);
+        });
+        return out;
+      }
+      function recall(question) {
+        var q = toks(question);
+        if (!q.length) return [];
+        var docs = NOTES.map(function (n) { return toks(n.label + ' ' + n.text); });
+        var w = bm25(q, docs);
+        var g = bm25(groupsOf(q), docs.map(groupsOf));
+        var hits = [];
+        NOTES.forEach(function (n, i) { var s = w[i] + 0.6 * g[i]; if (s > 0) hits.push({ note: n, score: s }); });
+        hits.sort(function (a, b) { return b.score - a.score; });
+        if (!hits.length) return [];
+        var floor = hits[0].score * 0.35;
+        return hits.filter(function (h) { return h.score >= floor; }).slice(0, 3);
+      }
+      function typedAnswer(question) {
+        if (/\b(draft|reply|respond|write back|what should i (say|text))\b/i.test(question)) return CASES.draft;
+        var hits = recall(question);
+        if (!hits.length) {
+          return { a: ['I don’t have anything about that in Alex’s notes yet. When the notes don’t cover a question, MemoryLane says so instead of guessing.'], cites: [] };
+        }
+        function say(h) {
+          var n = h.note;
+          if (n.who === 'Your notes') return 'Your note says: “' + n.text + '”';
+          return (n.who === 'You' ? 'You wrote' : n.who + ' wrote') + ' (' + n.label + '): “' + n.text + '”';
+        }
+        var lines = [say(hits[0])];
+        if (hits[1]) lines.push('Also related: ' + say(hits[1]).replace(/^Your note says: /, ''));
+        return { a: lines, cites: hits.map(function (h) { return h.note.id; }) };
+      }
 
       var thread = document.getElementById('thread');
       var emptyMsg = document.getElementById('threadEmpty');
       var chips = document.querySelectorAll('.chip');
       var resetBtn = document.getElementById('resetDemo');
+      var askForm = document.getElementById('askAlex');
+      var askInput = document.getElementById('askAlexInput');
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       function el(tag, cls, text) {
@@ -695,12 +788,26 @@
       }
       function scrollDown() { thread.scrollTop = thread.scrollHeight; }
 
-      function addCitations(bubble, cites) {
+      // "What it knows about Alex" list
+      var kbList = document.getElementById('kbList');
+      if (kbList) {
+        NOTES.filter(function (n) { return n.label !== 'Your style'; }).forEach(function (n) {
+          var li = el('li');
+          li.appendChild(el('b', null, n.who + ' · ' + n.label));
+          li.appendChild(el('span', null, '“' + n.text + '”'));
+          kbList.appendChild(li);
+        });
+        document.getElementById('kbCount').textContent = String(NOTES.length - 2);
+      }
+
+      function addCitations(bubble, ids) {
+        if (!ids.length) return;
         var row = el('div', 'cites');
         var box = el('div', 'excerpt');
         box.hidden = true;
         var openBtn = null;
-        cites.forEach(function (c) {
+        ids.forEach(function (id) {
+          var c = byId(id);
           var b = el('button', 'cite', c.label);
           b.type = 'button';
           b.setAttribute('aria-expanded', 'false');
@@ -750,13 +857,10 @@
         scrollDown();
       }
 
-      function ask(key, chip) {
-        var data = CASES[key];
-        if (!data) return;
+      function post(question, data) {
         if (emptyMsg) emptyMsg.hidden = true;
-        chip.disabled = true;
         resetBtn.hidden = false;
-        thread.appendChild(el('div', 'bubble me', data.q));
+        thread.appendChild(el('div', 'bubble me', question));
         var ai = el('div', 'bubble ai');
         var dots = el('span', 'typing');
         dots.setAttribute('aria-label', 'Thinking');
@@ -764,12 +868,26 @@
         ai.appendChild(dots);
         thread.appendChild(ai);
         scrollDown();
-        setTimeout(function () { showAnswer(ai, data); }, reduce ? 0 : 900);
+        setTimeout(function () { showAnswer(ai, data); }, reduce ? 0 : 700);
       }
 
       chips.forEach(function (c) {
-        c.addEventListener('click', function () { ask(c.getAttribute('data-case'), c); });
+        c.addEventListener('click', function () {
+          var data = CASES[c.getAttribute('data-case')];
+          if (!data) return;
+          c.disabled = true;
+          post(data.q, data);
+        });
       });
+      if (askForm) {
+        askForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var q = askInput.value.trim();
+          if (q.length < 2) return;
+          askInput.value = '';
+          post(q, typedAnswer(q));
+        });
+      }
       if (resetBtn) {
         resetBtn.addEventListener('click', function () {
           thread.querySelectorAll('.bubble').forEach(function (b) { b.remove(); });
