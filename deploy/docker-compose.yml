@@ -25,27 +25,6 @@ services:
       - "traefik.http.routers.qa.tls.certresolver=letsencrypt"
       - "traefik.http.services.qa.loadbalancer.server.port=80"
 
-  at-the-helm:
-    image: ${HELM_IMAGE:-ghcr.io/tairij/myty-hosting-rag:latest}
-    container_name: at-the-helm
-    restart: unless-stopped
-    networks:
-      - hosting-web
-    volumes:
-      - helm-data:/app/data
-    environment:
-      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
-      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.at-the-helm.rule=Host(`at-the-helm.myty.world`)"
-      - "traefik.http.routers.at-the-helm.entrypoints=websecure"
-      - "traefik.http.routers.at-the-helm.tls.certresolver=letsencrypt"
-      - "traefik.http.services.at-the-helm.loadbalancer.server.port=8000"
-
-volumes:
-  helm-data:
-
 networks:
   hosting-web:
     external: true
