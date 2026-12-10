@@ -1,0 +1,23 @@
+services:
+  pgvector-db:
+    image: pgvector/pgvector:pg16
+    container_name: is373-pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: is373
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-is373_dev_only}
+      POSTGRES_DB: is373_content
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgvector_data:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U is373 -d is373_content"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgvector_data:
+

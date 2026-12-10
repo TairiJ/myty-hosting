@@ -32,6 +32,25 @@ jobs:
         run: |
           python -m unittest tests/test_website.py apps/at-the-helm/tests/test_rag.py -v
 
+      - name: Set up Node.js for Museum Tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: museum/package-lock.json
+
+      - name: Cache Museum Embedding Model
+        uses: actions/cache@v4
+        with:
+          path: museum/.cache/transformers
+          key: transformers-minilm-v1
+
+      - name: Install & Test Museum App
+        working-directory: museum
+        run: |
+          npm ci
+          npm test
+
   build-and-deploy:
     name: Build Image & Deploy
     needs: test
@@ -46,6 +65,7 @@ jobs:
           REPO_LOWER=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
           echo "image_repo=ghcr.io/${REPO_LOWER}" >> "$GITHUB_OUTPUT"
           echo "rag_repo=ghcr.io/${REPO_LOWER}-rag" >> "$GITHUB_OUTPUT"
+          echo "museum_repo=ghcr.io/${REPO_LOWER}-museum" >> "$GITHUB_OUTPUT"
           echo "compose_b64=$(base64 -w0 deploy/docker-compose.yml)" >> "$GITHUB_OUTPUT"
           if [ "${{ github.ref }}" = "refs/heads/main" ]; then
             echo "env_name=production" >> "$GITHUB_OUTPUT"
@@ -87,6 +107,15 @@ jobs:
             ${{ steps.env-meta.outputs.rag_repo }}:${{ steps.env-meta.outputs.image_tag }}
             ${{ steps.env-meta.outputs.rag_repo }}:${{ github.sha }}
 
+      - name: Build and Push Museum Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./museum
+          push: true
+          tags: |
+            ${{ steps.env-meta.outputs.museum_repo }}:${{ steps.env-meta.outputs.image_tag }}
+            ${{ steps.env-meta.outputs.museum_repo }}:${{ github.sha }}
+
       - name: Deploy to DigitalOcean Server via SSH
         uses: appleboy/ssh-action@v1.0.3
         env:
@@ -101,9 +130,10 @@ jobs:
             export PROD_IMAGE=${{ steps.env-meta.outputs.image_repo }}:latest
             export QA_IMAGE=${{ steps.env-meta.outputs.image_repo }}:qa
             export HELM_IMAGE=${{ steps.env-meta.outputs.rag_repo }}:${{ steps.env-meta.outputs.image_tag }}
+            export MUSEUM_IMAGE=${{ steps.env-meta.outputs.museum_repo }}:${{ steps.env-meta.outputs.image_tag }}
             mkdir -p /home/deployer/app
             echo "$COMPOSE_B64" | base64 -d > /home/deployer/app/docker-compose.yml
             cd /home/deployer/app
-            docker compose pull ${{ steps.env-meta.outputs.compose_service }} at-the-helm
-            docker compose up -d ${{ steps.env-meta.outputs.compose_service }} at-the-helm
+            docker compose pull ${{ steps.env-meta.outputs.compose_service }} at-the-helm museum
+            docker compose up -d ${{ steps.env-meta.outputs.compose_service }} at-the-helm museum
             docker compose ps

@@ -1,0 +1,19 @@
+{
+  "name": "is373-group-content-system",
+  "version": "0.3.0",
+  "description": "IS-373 Group Content System (Checked Release v0.3.0) — PostgreSQL + pgvector provenance storage, role-gated ingestion & separation-of-duty editorial review",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node scripts/seed_and_trace.js",
+    "compare": "node scripts/compare_alternatives.js",
+    "check:release": "node scripts/run_release_checks.js",
+    "db:reset": "node -e \"import('node:fs/promises').then(fs => fs.rm('./.pglite-data', { recursive: true, force: true })).then(() => console.log('Cleared local .pglite-data; run npm run seed or npm start to re-initialize.'))\"",
+    "test": "node --test --test-concurrency=1 tests/us2_storage_and_us1_review.test.js tests/checked_release_integration.test.js tests/improve_regression.test.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.2.17",
+    "@huggingface/transformers": "^3.4.0",
+    "pg": "^8.13.3"
+  }
+}

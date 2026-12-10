@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: is373-group-content-system
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: PORT
+        value: 8000
+      - key: EDITORIAL_API_KEY
+        generateValue: true
+

@@ -1,0 +1,19 @@
+# Environment secrets (NEVER commit .env)
+.env
+.env.local
+
+# Node & embedded PGlite data directory
+node_modules/
+.pglite-data/
+.cache/
+
+# Python / OS / Editor artifacts
+__pycache__/
+*.pyc
+.venv/
+env/
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
