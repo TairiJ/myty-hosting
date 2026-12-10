@@ -185,6 +185,25 @@ class MemoryLaneTests(unittest.TestCase):
         self.assertIn("This is a public demo", html)
         self.assertEqual(html.count("<h1"), 2)  # one per view; only one is visible at a time
 
+    def test_auto_date_and_category_extraction_and_ingest(self):
+        self.register()
+        n = self.c.post("/api/notes", json={"body": "Her birthday is October 14 and she loves iced oat matcha."}).get_json()["note"]
+        self.assertEqual(n["event_date"], "2026-10-14")
+        self.assertEqual(n["category"], "date")
+
+        ing = self.c.post("/api/ingest", json={
+            "source_type": "chat",
+            "raw_text": "[9:15 PM] Taylor: Don't forget our anniversary is 06/03!\n[9:16 PM] Taylor: Also allergic to peanuts.",
+        })
+        self.assertEqual(ing.status_code, 201)
+        data = ing.get_json()
+        self.assertEqual(data["count"], 2)
+        dates = [item["event_date"] for item in data["notes"] if item["event_date"]]
+        self.assertIn("2026-06-03", dates)
+
+        hit = self.c.post("/api/recall", json={"q": "when is our anniversary", "scope": "mine"}).get_json()
+        self.assertTrue(any("06/03" in h["text"] for h in hit["hits"]))
+
 
 if __name__ == "__main__":
     unittest.main()
