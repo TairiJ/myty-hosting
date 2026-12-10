@@ -55,17 +55,59 @@
           <p class="fine" id="notesSub"></p>
 
           <form class="note-form" id="noteForm" hidden>
-            <label for="noteBody">Add something you know</label>
+            <label for="noteBody">Add something you know about them</label>
             <textarea id="noteBody" rows="3" maxlength="2000" required></textarea>
             <div class="note-row">
+              <select id="noteCategory" aria-label="Category">
+                <option value="little_thing">Little thing</option>
+                <option value="date">Important date</option>
+                <option value="preference">Preference / hobby</option>
+                <option value="chat">Chat snippet</option>
+                <option value="voice">Voice memo / call</option>
+              </select>
+              <input id="noteDate" type="date" aria-label="Important date (optional)">
+            </div>
+            <div class="note-row">
               <input id="noteTitle" type="text" maxlength="120" aria-label="Title (optional)" placeholder="Title (optional)">
-              <input id="noteTags" type="text" maxlength="120" aria-label="Tags (optional)" placeholder="Tags, e.g. promise, home">
+              <input id="noteTags" type="text" maxlength="120" aria-label="Tags (optional)" placeholder="Tags, e.g. birthday, matcha">
             </div>
             <div class="form-foot">
               <span class="fine" id="noteMsg" role="status"></span>
               <button class="btn" type="submit">Save note</button>
             </div>
           </form>
+
+          <details class="ingest-box" id="ingestBox" hidden>
+            <summary>Import chats, voice memos, or dates</summary>
+            <form class="ingest-form" id="ingestForm">
+              <label for="ingestType">What are you pasting?</label>
+              <select id="ingestType">
+                <option value="chat">Discord / iMessage chat</option>
+                <option value="voice">Voice memo / phone call transcript</option>
+                <option value="dates">Important dates (birthdays, anniversaries)</option>
+                <option value="text">General notes (one per line)</option>
+              </select>
+              <label for="ingestText">Paste text to process</label>
+              <textarea id="ingestText" rows="4" maxlength="20000" placeholder="Paste Discord/iMessage lines, a call transcript, or dates like 'Birthday: October 14'..." required></textarea>
+              <div class="form-foot">
+                <span class="fine" id="ingestMsg" role="status"></span>
+                <button class="btn" type="submit">Process &amp; save</button>
+              </div>
+            </form>
+          </details>
+
+          <section class="calendar-card" id="calendarCard" hidden aria-label="Important dates calendar">
+            <div class="cal-head">
+              <h3>Important dates</h3>
+              <div class="cal-nav">
+                <button class="pill cal-btn" id="calPrev" type="button" aria-label="Previous month">&lsaquo;</button>
+                <span class="cal-month" id="calMonth"></span>
+                <button class="pill cal-btn" id="calNext" type="button" aria-label="Next month">&rsaquo;</button>
+              </div>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+            <ul class="cal-events" id="calEvents"></ul>
+          </section>
 
           <ul class="notes" id="notes" aria-label="Notes"></ul>
           <p class="empty" id="notesEmpty" hidden></p>
@@ -88,6 +130,11 @@
           </div>
           <div class="thread" id="thread" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
           <div class="chips" id="promptChips" aria-label="Suggested questions"></div>
+          <div class="chat-mode" id="chatModeRow" hidden>
+            <button type="button" class="mode-pill active" id="modeAskBtn">Ask</button>
+            <button type="button" class="mode-pill" id="modeSaveBtn">Save to knowledge</button>
+            <span class="fine">Or prefix with <code>Remember:</code> anytime</span>
+          </div>
           <form class="ask" id="askForm" autocomplete="off">
             <label class="sr" for="q">Ask a question</label>
             <input id="q" name="q" type="text" maxlength="300" required>

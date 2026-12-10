@@ -132,6 +132,30 @@ textarea { resize: vertical; }
 .note-form { display: grid; gap: .45rem; margin: 1rem 0 .4rem; padding: 1rem; border-radius: 20px; background: var(--paper); border: 1px solid var(--line); }
 .note-form label { font-weight: 600; font-size: .95rem; }
 .note-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.note-form select, .ingest-form select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .5rem .7rem; width: 100%; }
+.ingest-box { margin: .75rem 0; padding: .85rem 1rem; border-radius: 20px; background: var(--paper); border: 1px solid var(--line); }
+.ingest-box summary { cursor: pointer; font-weight: 600; font-size: .92rem; }
+.ingest-form { display: grid; gap: .5rem; margin-top: .75rem; }
+.ingest-form label { font-weight: 600; font-size: .85rem; }
+.calendar-card { margin: .85rem 0; padding: .95rem 1rem; border-radius: 20px; background: var(--paper); border: 1px solid var(--line); }
+.cal-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+.cal-head h3 { font: 500 1rem var(--serif); margin: 0; }
+.cal-nav { display: flex; align-items: center; gap: .35rem; }
+.cal-month { font-size: .85rem; font-weight: 600; min-width: 6.5rem; text-align: center; }
+.cal-btn { padding: .2rem .55rem; min-height: 0; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; font-size: .8rem; }
+.cal-dow { color: var(--soft); font-size: .72rem; font-weight: 600; padding-bottom: 2px; }
+.cal-day { position: relative; padding: .35rem .1rem; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--ink); cursor: default; font: inherit; }
+.cal-day.has-ev { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, transparent); font-weight: 600; cursor: pointer; }
+.cal-day.has-ev::after { content: ''; display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); margin: 2px auto 0; }
+.cal-day.today { border-color: var(--gold); }
+.cal-events { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .35rem; font-size: .84rem; }
+.cal-events li { display: flex; justify-content: space-between; gap: .5rem; padding: .35rem .55rem; border-radius: 10px; background: var(--card); border: 1px solid var(--line); cursor: pointer; }
+.cal-events li:hover { border-color: var(--accent); }
+.chat-mode { display: flex; align-items: center; gap: .45rem; padding: .35rem 1.1rem 0; flex-wrap: wrap; }
+.mode-pill { font: 600 .8rem var(--sans); border: 1px solid var(--line); background: transparent; color: var(--soft); border-radius: 999px; padding: .25rem .75rem; cursor: pointer; }
+.mode-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.badge-cat { display: inline-block; font-size: .72rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px; background: var(--accent-soft); color: var(--ink); margin-right: .35rem; }
 .form-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .notes { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .7rem; max-height: 34rem; overflow-y: auto; }
 .note { display: grid; grid-template-columns: 1fr auto; gap: .3rem .8rem; padding: .85rem 1rem; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--accent); transition: box-shadow .3s, background .3s; }

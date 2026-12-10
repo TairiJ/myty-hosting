@@ -96,7 +96,7 @@ nav {
 
 .nav-links {
     display: flex !important;
-    gap: 2rem;
+    gap: clamp(0.85rem, 1.5vw, 1.8rem);
     align-items: center;
     margin: 0;
     padding: 0;
@@ -157,15 +157,21 @@ nav {
 .hero {
     min-height: 100vh;
     display: flex;
+.hero {
+    overflow-x: hidden;
     align-items: center;
     padding-top: 10vh;
 }
 
 .hero-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 6vw;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: 4vw;
     align-items: center;
+}
+
+.hero-main {
+    min-width: 0;
 }
 
 .reveal-text .word {
@@ -175,8 +181,8 @@ nav {
 
 .hero-main h1 {
     font-family: var(--font-serif);
-    font-size: clamp(3rem, 8vw, 7.2rem);
-    line-height: 0.85;
+    font-size: clamp(2.5rem, 6vw, 6.2rem);
+    line-height: 0.92;
     letter-spacing: -0.04em;
     font-weight: 800;
     position: relative;
@@ -185,12 +191,12 @@ nav {
 
 .hero-main .word {
     display: block;
-    white-space: nowrap;
-    width: max-content;
+    white-space: normal;
+    max-width: 100%;
 }
 
 .hero-main .indent {
-    margin-left: 7.5%;
+    margin-left: 5%;
     color: var(--color-accent);
 }
 
@@ -199,18 +205,19 @@ nav {
     display: flex;
     justify-content: center;
     align-items: center;
+    min-width: 0;
 }
 
 .personality-blob {
-    width: 450px;
-    height: 450px;
+    width: min(420px, 30vw);
+    height: min(420px, 30vw);
     background: var(--color-primary);
     border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
     animation: morph 8s ease-in-out infinite;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 3rem;
+    padding: 2rem;
     color: var(--color-bg);
     box-shadow: 0 0 100px rgba(181, 148, 114, 0.2);
     position: relative;
@@ -219,7 +226,7 @@ nav {
 
 .personality-blob .potential-text {
     font-family: var(--font-serif);
-    font-size: 6rem;
+    font-size: clamp(3rem, 5vw, 5.5rem);
     font-weight: 800;
     letter-spacing: -0.05em;
     text-transform: none;
@@ -333,11 +340,12 @@ nav {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    min-width: 0;
 }
 
 .project-info h3 {
     font-family: var(--font-serif);
-    font-size: 4rem;
+    font-size: clamp(2.2rem, 3.8vw, 4rem);
     margin-bottom: 2rem;
     line-height: 1;
 }
@@ -1026,6 +1034,7 @@ footer .nav-cta:hover {
     flex-direction: column;
     justify-content: space-between;
     gap: 1rem;
+    min-width: 0;
 }
 
 .posting-card.primary-posting {

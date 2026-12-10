@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101619"/>
+      <stop offset="60%" stop-color="#1a272b"/>
+      <stop offset="100%" stop-color="#0d1214"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="45%">
+      <stop offset="0%" stop-color="#d7ad72" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#101619" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#mbg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <!-- Wireframe perspective corridor -->
+  <g stroke="#d7ad72" stroke-opacity="0.35" fill="none" stroke-width="1.5">
+    <rect x="70" y="60" width="660" height="480"/>
+    <rect x="160" y="120" width="480" height="360"/>
+    <rect x="240" y="175" width="320" height="250"/>
+    <rect x="305" y="220" width="190" height="160"/>
+    <line x1="70" y1="60" x2="305" y2="220"/>
+    <line x1="730" y1="60" x2="495" y2="220"/>
+    <line x1="70" y1="540" x2="305" y2="380"/>
+    <line x1="730" y1="540" x2="495" y2="380"/>
+  </g>
+  <!-- Center arch portal -->
+  <path d="M 335 380 L 335 280 A 65 65 0 0 1 465 280 L 465 380" fill="none" stroke="#d7ad72" stroke-width="2.5"/>
+  <!-- Floating exhibit cards -->
+  <rect x="105" y="185" width="150" height="190" rx="8" fill="#182225" stroke="#d7ad72" stroke-opacity="0.75"/>
+  <text x="122" y="218" font-family="monospace" font-size="11" fill="#d7ad72">EXHIBIT 01</text>
+  <text x="122" y="246" font-family="Georgia, serif" font-size="18" fill="#ece8dc">pgvector</text>
+  <text x="122" y="272" font-family="sans-serif" font-size="11" fill="#a9aaa1">384-dim cosine</text>
+  <text x="122" y="290" font-family="sans-serif" font-size="11" fill="#a9aaa1">provenance trace</text>
+
+  <rect x="545" y="185" width="150" height="190" rx="8" fill="#182225" stroke="#a9c8b3" stroke-opacity="0.75"/>
+  <text x="562" y="218" font-family="monospace" font-size="11" fill="#a9c8b3">STAGE 02 · RAG</text>
+  <text x="562" y="246" font-family="Georgia, serif" font-size="18" fill="#ece8dc">Citations</text>
+  <text x="562" y="272" font-family="sans-serif" font-size="11" fill="#a9aaa1">Source-grounded</text>
+  <text x="562" y="290" font-family="sans-serif" font-size="11" fill="#a9aaa1">editorial review</text>
+
+  <text x="400" y="96" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#ece8dc">Archive — A Museum of Living Knowledge</text>
+  <text x="400" y="514" text-anchor="middle" font-family="monospace" font-size="12" fill="#d7ad72">3-STAGE SCROLLYTELLING · THREE.JS CORRIDOR · PGVECTOR</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f1ea"/>
+      <stop offset="100%" stop-color="#eadfd3"/>
+    </linearGradient>
+    <linearGradient id="orb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d25f7c"/>
+      <stop offset="100%" stop-color="#8b5e3c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect x="44" y="40" width="712" height="520" rx="24" fill="#ffffff" stroke="#d9d3ca" stroke-width="2"/>
+  <circle cx="96" cy="90" r="22" fill="url(#orb)"/>
+  <text x="96" y="97" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#ffffff">&#9829;</text>
+  <text x="132" y="86" font-family="Georgia, serif" font-size="24" fill="#2c241e" font-weight="700">MemoryLane</text>
+  <text x="132" y="108" font-family="sans-serif" font-size="13" fill="#7a7267">Your notes, about them · Dates, chats, voice memos &amp; little things</text>
+
+  <!-- Left: Calendar + Notes -->
+  <rect x="72" y="140" width="290" height="175" rx="16" fill="#faf6f1" stroke="#d9d3ca"/>
+  <text x="92" y="170" font-family="Georgia, serif" font-size="16" fill="#2c241e">Important Dates</text>
+  <rect x="92" y="190" width="32" height="28" rx="8" fill="#ffffff" stroke="#d9d3ca"/>
+  <rect x="132" y="190" width="32" height="28" rx="8" fill="#d25f7c"/>
+  <text x="148" y="209" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#ffffff" font-weight="700">14</text>
+  <rect x="172" y="190" width="32" height="28" rx="8" fill="#ffffff" stroke="#d9d3ca"/>
+  <rect x="212" y="190" width="32" height="28" rx="8" fill="#ffffff" stroke="#d9d3ca"/>
+  <rect x="252" y="190" width="32" height="28" rx="8" fill="#8b5e3c"/>
+  <text x="268" y="209" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#ffffff" font-weight="700">24</text>
+  <rect x="292" y="190" width="32" height="28" rx="8" fill="#ffffff" stroke="#d9d3ca"/>
+  <rect x="92" y="232" width="250" height="30" rx="8" fill="#ffffff" stroke="#e4ddd4"/>
+  <text x="104" y="251" font-family="sans-serif" font-size="12" fill="#2c241e">Oct 14 · Birthday &amp; iced oat matcha</text>
+  <rect x="92" y="270" width="250" height="30" rx="8" fill="#ffffff" stroke="#e4ddd4"/>
+  <text x="104" y="289" font-family="sans-serif" font-size="12" fill="#2c241e">Jun 03 · Anniversary dinner spot</text>
+
+  <rect x="72" y="330" width="290" height="196" rx="16" fill="#faf6f1" stroke="#d9d3ca"/>
+  <text x="92" y="360" font-family="Georgia, serif" font-size="16" fill="#2c241e">Imported Knowledge</text>
+  <rect x="92" y="376" width="250" height="40" rx="10" fill="#ffffff" stroke="#e4ddd4"/>
+  <text x="104" y="400" font-family="sans-serif" font-size="12" fill="#7a7267">Discord / iMessage · "Loves pottery"</text>
+  <rect x="92" y="424" width="250" height="40" rx="10" fill="#ffffff" stroke="#e4ddd4"/>
+  <text x="104" y="448" font-family="sans-serif" font-size="12" fill="#7a7267">Voice Memo · "Prefers tulips over roses"</text>
+  <rect x="92" y="472" width="250" height="40" rx="10" fill="#ffffff" stroke="#e4ddd4"/>
+  <text x="104" y="496" font-family="sans-serif" font-size="12" fill="#7a7267">Little Thing · "No peanuts"</text>
+
+  <!-- Right: Chat -->
+  <rect x="384" y="140" width="344" height="386" rx="16" fill="#faf6f1" stroke="#d9d3ca"/>
+  <rect x="404" y="166" width="220" height="44" rx="14" fill="#d25f7c"/>
+  <text x="418" y="193" font-family="sans-serif" font-size="13" fill="#ffffff">When is their birthday?</text>
+  <rect x="404" y="226" width="300" height="72" rx="14" fill="#f2e4e8"/>
+  <text x="418" y="252" font-family="sans-serif" font-size="12" fill="#2c241e">Your note says: "Birthday is October 14</text>
+  <text x="418" y="272" font-family="sans-serif" font-size="12" fill="#2c241e">and loves iced oat matcha."</text>
+  <rect x="404" y="316" width="260" height="44" rx="14" fill="#d25f7c"/>
+  <text x="418" y="343" font-family="sans-serif" font-size="13" fill="#ffffff">Remember: favorite hobby is film</text>
+  <rect x="404" y="376" width="280" height="54" rx="14" fill="#f2e4e8"/>
+  <text x="418" y="407" font-family="sans-serif" font-size="12" fill="#2c241e">Saved to your notes about them (Preference).</text>
+  <rect x="404" y="462" width="304" height="42" rx="21" fill="#ffffff" stroke="#d9d3ca"/>
+  <text x="424" y="488" font-family="sans-serif" font-size="12" fill="#7a7267">Ask or type "Remember: ..." to save</text>
+</svg>

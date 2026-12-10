@@ -19,7 +19,7 @@ from flask import Flask, g, jsonify, request, send_from_directory, session
 from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from memory import recall
+from memory import extract_event_date, infer_category, parse_ingest_entries, recall
 from starter_kb import PERSONAS, notes_for
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -48,7 +48,7 @@ def create_app(data_dir: str | os.PathLike | None = None, testing: bool = False)
         SESSION_COOKIE_SAMESITE="Lax",
         SESSION_COOKIE_SECURE=not testing and os.environ.get("MEMORY_LANE_INSECURE_COOKIES") != "1",
         PERMANENT_SESSION_LIFETIME=60 * 60 * 24 * 14,
-        MAX_CONTENT_LENGTH=32 * 1024,
+        MAX_CONTENT_LENGTH=64 * 1024,
     )
     attempts: dict[str, list[float]] = {}
     _init_db(app.config["DB_PATH"])
@@ -222,7 +222,7 @@ def create_app(data_dir: str | os.PathLike | None = None, testing: bool = False)
             return bad
         persona = _persona_arg(user)
         rows = db().execute(
-            "SELECT id, title, body, tags, created_at FROM notes WHERE user_id = ? AND persona = ? ORDER BY id DESC",
+            "SELECT id, title, body, tags, category, event_date, created_at FROM notes WHERE user_id = ? AND persona = ? ORDER BY id DESC",
             (user["id"], persona),
         ).fetchall()
         return jsonify(persona=persona, notes=[_note(r) for r in rows])
@@ -240,17 +240,55 @@ def create_app(data_dir: str | os.PathLike | None = None, testing: bool = False)
         if len(text) > MAX_BODY:
             return _err(f"Notes can be up to {MAX_BODY} characters.", 400)
         tags = _clean_tags(body.get("tags", ""))
+        raw_date = str(body.get("event_date") or "").strip()
+        event_date = raw_date if re.match(r"^\d{4}-\d{2}-\d{2}$", raw_date) else extract_event_date(text)
+        raw_cat = str(body.get("category") or "").strip().lower()
+        category = raw_cat if raw_cat in ("date", "preference", "chat", "voice", "little_thing") else infer_category(text)
+        if event_date and "date" not in tags and len(tags) < MAX_TAGS:
+            tags.append("date")
         persona = body.get("persona") if body.get("persona") in PERSONAS else user["persona"]
         conn = db()
         if conn.execute("SELECT COUNT(*) FROM notes WHERE user_id = ?", (user["id"],)).fetchone()[0] >= MAX_NOTES_PER_USER:
             return _err(f"You've reached {MAX_NOTES_PER_USER} notes. Delete one to add another.", 409)
         cur = conn.execute(
-            "INSERT INTO notes (user_id, persona, title, body, tags, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-            (user["id"], persona, title or text[:50], text, ",".join(tags), _now()),
+            "INSERT INTO notes (user_id, persona, title, body, tags, category, event_date, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (user["id"], persona, title or text[:50], text, ",".join(tags), category, event_date, _now()),
         )
         conn.commit()
-        row = conn.execute("SELECT id, title, body, tags, created_at FROM notes WHERE id = ?", (cur.lastrowid,)).fetchone()
+        row = conn.execute("SELECT id, title, body, tags, category, event_date, created_at FROM notes WHERE id = ?", (cur.lastrowid,)).fetchone()
         return jsonify(note=_note(row)), 201
+
+    @app.post("/api/ingest")
+    def ingest_notes():
+        user, bad = need_user()
+        if bad:
+            return bad
+        body = request.get_json(silent=True) or {}
+        source_type = str(body.get("source_type") or "text").strip().lower()
+        if source_type not in ("text", "chat", "voice", "dates"):
+            return _err("Unsupported source_type.", 400)
+        raw_text = str(body.get("raw_text") or "").strip()
+        if len(raw_text) < 8:
+            return _err("Paste at least a short message, transcript, or date entry first.", 400)
+        persona = body.get("persona") if body.get("persona") in PERSONAS else user["persona"]
+        entries = parse_ingest_entries(raw_text, source_type=source_type)
+        if not entries:
+            return _err("Could not find any memorable lines to save.", 400)
+        conn = db()
+        existing = conn.execute("SELECT COUNT(*) FROM notes WHERE user_id = ?", (user["id"],)).fetchone()[0]
+        if existing + len(entries) > MAX_NOTES_PER_USER:
+            return _err(f"That would exceed {MAX_NOTES_PER_USER} notes. Delete some or paste fewer lines.", 409)
+        created = []
+        now = _now()
+        for entry in entries:
+            cur = conn.execute(
+                "INSERT INTO notes (user_id, persona, title, body, tags, category, event_date, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (user["id"], persona, entry["title"], entry["body"], ",".join(entry["tags"]), entry["category"], entry["event_date"], now),
+            )
+            row = conn.execute("SELECT id, title, body, tags, category, event_date, created_at FROM notes WHERE id = ?", (cur.lastrowid,)).fetchone()
+            created.append(_note(row))
+        conn.commit()
+        return jsonify(count=len(created), notes=created), 201
 
     @app.delete("/api/notes/<int:note_id>")
     def delete_note(note_id: int):
@@ -287,11 +325,14 @@ def create_app(data_dir: str | os.PathLike | None = None, testing: bool = False)
             items += notes_for(persona)
         if user is not None and scope in ("mine", "both"):
             rows = db().execute(
-                "SELECT id, title, body, tags, created_at FROM notes WHERE user_id = ? AND persona = ?", (user["id"], persona)
+                "SELECT id, title, body, tags, category, event_date, created_at FROM notes WHERE user_id = ? AND persona = ?", (user["id"], persona)
             ).fetchall()
             items += [
                 {"id": f"n-{r['id']}", "kind": "mine", "title": r["title"], "text": r["body"],
-                 "tags": [t for t in r["tags"].split(",") if t], "source": "Your note", "created_at": r["created_at"]}
+                 "tags": [t for t in r["tags"].split(",") if t],
+                 "category": r["category"], "event_date": r["event_date"],
+                 "search": f"{r['category']} {r['event_date'] or ''}",
+                 "source": "Your note", "created_at": r["created_at"]}
                 for r in rows
             ]
         hits = recall(_with_names(question, persona), items)
@@ -336,7 +377,10 @@ def _clean_tags(raw) -> list[str]:
 def _note(row) -> dict:
     return {
         "id": row["id"], "title": row["title"], "body": row["body"],
-        "tags": [t for t in row["tags"].split(",") if t], "created_at": row["created_at"],
+        "tags": [t for t in row["tags"].split(",") if t],
+        "category": row["category"] if "category" in row.keys() else "little_thing",
+        "event_date": row["event_date"] if "event_date" in row.keys() else None,
+        "created_at": row["created_at"],
     }
 
 
@@ -376,11 +420,18 @@ def _init_db(path: str) -> None:
             title TEXT NOT NULL,
             body TEXT NOT NULL,
             tags TEXT NOT NULL DEFAULT '',
+            category TEXT NOT NULL DEFAULT 'little_thing',
+            event_date TEXT,
             created_at TEXT NOT NULL
         );
         CREATE INDEX IF NOT EXISTS idx_notes_user ON notes(user_id, persona);
         """
     )
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(notes)").fetchall()}
+    if "category" not in cols:
+        conn.execute("ALTER TABLE notes ADD COLUMN category TEXT NOT NULL DEFAULT 'little_thing'")
+    if "event_date" not in cols:
+        conn.execute("ALTER TABLE notes ADD COLUMN event_date TEXT")
     conn.commit()
     conn.close()
 

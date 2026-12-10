@@ -86,63 +86,60 @@
             </div>
         </section>
 
-        <!-- Employer Posting Design Rationale -->
-        <section id="employer-design" class="research-section">
-            <div class="container">
-                <div class="research-header">
-                    <span class="section-label">Portfolio &amp; Career Research &middot; Design Rationale</span>
-                    <h2>How One Employer Posting Shaped This Portfolio</h2>
-                    <p>
-                        This portfolio's structure was shaped directly by the <strong>C3 AI Forward Deployed Engineer &ndash; Federal</strong> posting,
-                        and cross-checked against <strong>NYU IT AI Platform Engineer</strong> and <strong>Norstella Senior Forge AI Engineer</strong>.
-                        Because FDE roles evaluate customer discovery alongside production shipping proof, every project below pairs
-                        <strong>architectural intent</strong> with <strong>verifiable technical proof, repositories, and live hosted endpoints</strong>
-                        rather than a generic resume list.
-                    </p>
-                </div>
-
-                <div class="posting-grid">
-                    <article class="posting-card primary-posting">
-                        <div>
-                            <span class="posting-kicker">Primary Design Anchor &middot; FDE</span>
-                            <h3>C3 AI &mdash; Forward Deployed Engineer (Federal)</h3>
-                            <p>
-                                Demands end-to-end customer discovery, translating ambiguous operational workflows into production AI architecture,
-                                and presenting measurable outcomes clearly to both technical and non-technical stakeholders.
-                            </p>
-                        </div>
-                        <p><strong>Design Impact:</strong> Shaped the side-by-side <em>Narrative + Technical Proof</em> grid, explicit target-role hero positioning, and the interactive <em>At The Helm</em> RAG trace demo.</p>
-                    </article>
-
-                    <article class="posting-card">
-                        <div>
-                            <span class="posting-kicker">Comparison Role &middot; Platform</span>
-                            <h3>NYU IT &mdash; AI Platform Engineer</h3>
-                            <p>
-                                Emphasizes academic enterprise platforms, RBAC governance, reliable data ingestion pipelines, and maintainable service health.
-                            </p>
-                        </div>
-                        <p><strong>Design Impact:</strong> Anchored the <em>Knowledge Proctor</em> case study framing around RBAC, 100% database stability, and academic help-center queueing.</p>
-                    </article>
-
-                    <article class="posting-card">
-                        <div>
-                            <span class="posting-kicker">Comparison Role &middot; Orchestration</span>
-                            <h3>Norstella &mdash; Senior Forge AI Engineer</h3>
-                            <p>
-                                Emphasizes structured RAG retrieval pipelines, chunking/citation rigor, evaluation suites, and multi-model orchestration.
-                            </p>
-                        </div>
-                        <p><strong>Design Impact:</strong> Guided the <em>At The Helm</em> technical proof section: vector-first metadata filtering, 500&ndash;800 token recursive chunking, and 3-query retrieval evaluation.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
         <!-- Projects -->
         <section id="projects" class="projects">
             <div class="container">
                 <span class="section-label">Git Repos, Live Builds &amp; Case Studies</span>
+
+                <!-- Project 1: MemoryLane -->
+                <article class="project-item">
+                    <div class="project-info">
+                        <h3>MemoryLane</h3>
+                        <div class="project-meta">
+                            <div class="meta-group">
+                                <h4>Your Notes, About Them</h4>
+                                <p>Private relationship &amp; personal memory companion that ingests important dates, Discord/iMessage chats, voice memos, and everyday little things into a searchable knowledge base with an interactive dates calendar and chat-to-save recall.</p>
+                            </div>
+                            <div class="meta-group">
+                                <h4>Technical Proof &amp; Checks</h4>
+                                <p>Flask + SQLite session auth with PBKDF2 password hashing, strict CSP/origin guards, automated date/category extraction, and 28/28 unit tests passing.</p>
+                            </div>
+                        </div>
+                        <div class="project-links">
+                            <span class="proof-badge">Production Live</span>
+                            <a href="https://memory-lane.myty.world" target="_blank" rel="noopener" class="text-link">Visit MemoryLane &rarr;</a>
+                            <a href="https://github.com/TairiJ/myty-hosting/tree/main/apps/memory-lane" target="_blank" rel="noopener" class="text-link">View Source &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="project-image">
+                        <img src="assets/memorylane-preview.svg" alt="MemoryLane — Your notes, about them interface preview">
+                    </div>
+                </article>
+
+                <!-- Project 2: Archive — 3D Knowledge Museum -->
+                <article class="project-item">
+                    <div class="project-info">
+                        <h3>Archive &mdash; 3D Knowledge Museum</h3>
+                        <div class="project-meta">
+                            <div class="meta-group">
+                                <h4>Scrollytelling RAG Corridor</h4>
+                                <p>Interactive 3-stage scrollytelling museum and React Three.js wireframe corridor backed by PostgreSQL + <code>pgvector</code> semantic search, provenance deep-linking, and separation-of-duty editorial review.</p>
+                            </div>
+                            <div class="meta-group">
+                                <h4>Technical Proof &amp; Checks</h4>
+                                <p>19/19 integration &amp; regression tests passing, 384-dim <code>all-MiniLM-L6-v2</code> embeddings, SHA-256 + URL canonicalization dedup, and live containerized deployment.</p>
+                            </div>
+                        </div>
+                        <div class="project-links">
+                            <span class="proof-badge">Production Live</span>
+                            <a href="https://museum.myty.world" target="_blank" rel="noopener" class="text-link">Explore Museum &rarr;</a>
+                            <a href="https://github.com/TairiJ/IS-373-Group-Project" target="_blank" rel="noopener" class="text-link">View Repository &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="project-image">
+                        <img src="assets/museum-preview.svg" alt="Archive — 3D Knowledge Museum wireframe corridor preview">
+                    </div>
+                </article>
 
                 <!-- Project 1 -->
                 <article class="project-item">
@@ -244,6 +241,59 @@
                         <img src="assets/portfolio-main.png" alt="MYTY World Cloud Infrastructure Preview">
                     </div>
                 </article>
+            </div>
+        </section>
+
+        <!-- Employer Posting Design Rationale -->
+        <section id="employer-design" class="research-section">
+            <div class="container">
+                <div class="research-header">
+                    <span class="section-label">Portfolio &amp; Career Research &middot; Design Rationale</span>
+                    <h2>How One Employer Posting Shaped This Portfolio</h2>
+                    <p>
+                        This portfolio's structure was shaped directly by the <strong>C3 AI Forward Deployed Engineer &ndash; Federal</strong> posting,
+                        and cross-checked against <strong>NYU IT AI Platform Engineer</strong> and <strong>Norstella Senior Forge AI Engineer</strong>.
+                        Because FDE roles evaluate customer discovery alongside production shipping proof, every project below pairs
+                        <strong>architectural intent</strong> with <strong>verifiable technical proof, repositories, and live hosted endpoints</strong>
+                        rather than a generic resume list.
+                    </p>
+                </div>
+
+                <div class="posting-grid">
+                    <article class="posting-card primary-posting">
+                        <div>
+                            <span class="posting-kicker">Primary Design Anchor &middot; FDE</span>
+                            <h3>C3 AI &mdash; Forward Deployed Engineer (Federal)</h3>
+                            <p>
+                                Demands end-to-end customer discovery, translating ambiguous operational workflows into production AI architecture,
+                                and presenting measurable outcomes clearly to both technical and non-technical stakeholders.
+                            </p>
+                        </div>
+                        <p><strong>Design Impact:</strong> Shaped the side-by-side <em>Narrative + Technical Proof</em> grid, explicit target-role hero positioning, and the interactive <em>At The Helm</em> RAG trace demo.</p>
+                    </article>
+
+                    <article class="posting-card">
+                        <div>
+                            <span class="posting-kicker">Comparison Role &middot; Platform</span>
+                            <h3>NYU IT &mdash; AI Platform Engineer</h3>
+                            <p>
+                                Emphasizes academic enterprise platforms, RBAC governance, reliable data ingestion pipelines, and maintainable service health.
+                            </p>
+                        </div>
+                        <p><strong>Design Impact:</strong> Anchored the <em>Knowledge Proctor</em> case study framing around RBAC, 100% database stability, and academic help-center queueing.</p>
+                    </article>
+
+                    <article class="posting-card">
+                        <div>
+                            <span class="posting-kicker">Comparison Role &middot; Orchestration</span>
+                            <h3>Norstella &mdash; Senior Forge AI Engineer</h3>
+                            <p>
+                                Emphasizes structured RAG retrieval pipelines, chunking/citation rigor, evaluation suites, and multi-model orchestration.
+                            </p>
+                        </div>
+                        <p><strong>Design Impact:</strong> Guided the <em>At The Helm</em> technical proof section: vector-first metadata filtering, 500&ndash;800 token recursive chunking, and 3-query retrieval evaluation.</p>
+                    </article>
+                </div>
             </div>
         </section>
 
