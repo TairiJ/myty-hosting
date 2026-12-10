@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --ink: #101619;
+  --deep: #151d20;
+  --paper: #ece8dc;
+  --gold: #d7ad72;
+  --mint: #a9c8b3;
+  font-family: 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background: #101619;
+  color: #ece8dc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #101619;
+  color: #ece8dc;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.font-mono {
+  font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+::selection {
+  background: #d7ad72;
+  color: #101619;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #d7ad72;
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #d7ad72;
+}
+
+.museum-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid #d7ad72;
+  background: #d7ad72;
+  color: #151d20;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.museum-btn:hover {
+  transform: translateY(-2px);
+  background: #e8c89c;
+}
+
+.museum-btn.ghost {
+  background: rgba(16, 22, 25, 0.55);
+  color: #ece8dc;
+  border-color: rgba(236, 232, 220, 0.35);
+}
+
+.museum-btn.ghost:hover {
+  border-color: #d7ad72;
+  color: #d7ad72;
+}
+
+.hud-pill {
+  padding: 9px 13px;
+  border: 1px solid rgba(236, 232, 220, 0.28);
+  background: rgba(16, 22, 25, 0.78);
+  color: #ece8dc;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.hud-pill:hover {
+  border-color: #d7ad72;
+  color: #d7ad72;
+}
+
+.hud-pill.accent {
+  border-color: rgba(215, 173, 114, 0.65);
+  color: #d7ad72;
+}
+
+.chapter-active .rail-dot {
+  background: #d7ad72;
+  border-color: #d7ad72;
+  transform: scale(1.4);
+  box-shadow: 0 0 12px rgba(215, 173, 114, 0.7);
+}
+
+@keyframes thinkingBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  40% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+.thinking-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #182024;
+  animation: thinkingBounce 1.1s infinite ease-in-out both;
+}
+
+.thinking-dot:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.thinking-dot:nth-child(3) {
+  animation-delay: 320ms;
+}
+
+@keyframes entrancePromptPulse {
+  0%, 100% {
+    opacity: 0.94;
+  }
+  50% {
+    opacity: 0.48;
+  }
+}
+
+.entrance-latch-prompt {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 0);
+  transition: opacity 0.28s ease;
+}
+
+.entrance-latch-prompt.is-latched {
+  opacity: 0.92;
+  pointer-events: auto;
+  animation: entrancePromptPulse 1.8s infinite ease-in-out;
+}

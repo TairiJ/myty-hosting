@@ -14,24 +14,7 @@ acme*.json
 *.htpasswd
 secrets/
 *.tar.gz
-apps/memory-lane/data/
-
-# ── Private data fence (public repo: never commit personal data) ──
-data/
-qdrant_storage/
-qdrant/
-chroma/
-.chroma/
-vectordb/
-vector_db/
-_chat.txt
-WhatsApp Chat*
-chat.db
-*.sqlite
-*.sqlite3
-*.m4a
-*.wav
-*.opus
-
-# Node dependencies (rebuilt by npm ci inside the image)
+apps/at-the-helm/data/
 node_modules/
+.cache/
+.pglite-data/
