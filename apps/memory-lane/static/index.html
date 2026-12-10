@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MemoryLane | A memory that answers back</title>
+  <meta name="description" content="A demo of MemoryLane. Pick Jason or Lucia, search what is publicly known about them, then sign in and build a memory of your own.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body class="no-persona">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="/" aria-label="MemoryLane home">MemoryLane</a>
+    <nav class="top-actions" aria-label="Account">
+      <button class="pill" id="switchBtn" type="button" hidden>Switch character</button>
+      <span class="who" id="whoName" hidden></span>
+      <button class="pill pill-solid" id="signInBtn" type="button">Sign in</button>
+      <button class="pill" id="signOutBtn" type="button" hidden>Sign out</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Step 1: choose -->
+    <section class="choose" id="choose" aria-labelledby="chooseTitle">
+      <h1 id="chooseTitle">Whose memory would you like to open?</h1>
+      <p class="lede">Pick a character from Grand Theft Auto VI. Ask what&rsquo;s publicly known about them, then sign in to add memories of your own and ask for them back.</p>
+      <div class="cards" id="personaCards"></div>
+      <p class="fine">An unofficial fan demo. Written in our own words from what Rockstar has shared, with no spoilers, and it may be out of date. Grand Theft Auto belongs to Rockstar Games.</p>
+    </section>
+
+    <!-- Step 2: ask -->
+    <section class="room" id="room" hidden aria-labelledby="roomTitle">
+      <div class="room-head">
+        <div class="orb" id="roomOrb" aria-hidden="true"></div>
+        <div>
+          <h1 id="roomTitle"></h1>
+          <p class="lede" id="roomBlurb"></p>
+        </div>
+      </div>
+
+      <form class="ask" id="askForm" autocomplete="off">
+        <label for="q">Ask a question</label>
+        <div class="ask-row">
+          <input id="q" name="q" type="text" maxlength="300" placeholder="Try &ldquo;Why was Lucia in prison?&rdquo;" required>
+          <button class="btn" type="submit">Recall</button>
+        </div>
+        <div class="chips" id="promptChips" aria-label="Suggested questions"></div>
+        <fieldset class="scope" id="scope">
+          <legend>Search in</legend>
+          <label><input type="radio" name="scope" value="starter" checked> <span>Starter facts</span></label>
+          <label><input type="radio" name="scope" value="mine" disabled> <span>My notes</span></label>
+          <label><input type="radio" name="scope" value="both" disabled> <span>Both</span></label>
+        </fieldset>
+        <p class="fine" id="scopeHint">Sign in to search your own notes too.</p>
+      </form>
+
+      <div class="results" id="results" aria-live="polite"></div>
+
+      <section class="notebook" id="notebook" aria-labelledby="nbTitle">
+        <h2 id="nbTitle">Your notebook</h2>
+        <div id="nbGuest" class="nb-guest">
+          <p>This is where you build a memory of your own. Add a moment, a promise or a detail, and ask for it back later in your own words.</p>
+          <button class="btn" type="button" id="nbSignIn">Sign in to start</button>
+        </div>
+        <div id="nbUser" hidden>
+          <form class="note-form" id="noteForm">
+            <label for="noteTitle">Title <span class="opt">(optional)</span></label>
+            <input id="noteTitle" maxlength="120" type="text" placeholder="The weekend we agreed on">
+            <label for="noteBody">What do you want to remember?</label>
+            <textarea id="noteBody" rows="4" maxlength="2000" required placeholder="We agreed to split the cooking on weekends, and I get Sundays."></textarea>
+            <label for="noteTags">Tags <span class="opt">(optional, separated by commas)</span></label>
+            <input id="noteTags" type="text" maxlength="120" placeholder="home, promise">
+            <div class="form-foot">
+              <span class="fine" id="noteMsg" role="status"></span>
+              <button class="btn" type="submit">Save to memory</button>
+            </div>
+          </form>
+          <ul class="notes" id="notes" aria-label="Your notes"></ul>
+          <p class="empty" id="notesEmpty" hidden>No notes for this character yet. Add one above.</p>
+          <details class="account">
+            <summary>Account</summary>
+            <p class="fine">Deleting your account removes your username and every note right away.</p>
+            <button class="pill danger" id="deleteAccount" type="button">Delete my account and notes</button>
+          </details>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><strong>This is a public demo.</strong> Please don&rsquo;t type anything private, like real messages, passwords from elsewhere or other people&rsquo;s details. Notes are kept on this server until you delete them. Recall here is keyword search with a short list of related words. The full MemoryLane design uses embeddings and runs only on your own device. <a href="https://github.com/TairiJ/myty-hosting/blob/main/docs/RAG_BLUEPRINT.md" target="_blank" rel="noopener">Read the blueprint</a>. Built by <a href="https://myty.world">Tairi at myty.world</a>.</p>
+  </footer>
+
+  <dialog id="authDialog" aria-labelledby="authTitle">
+    <form method="dialog" class="auth" id="authForm">
+      <h2 id="authTitle">Sign in</h2>
+      <div class="tabs" role="tablist" aria-label="Sign in or create an account">
+        <button type="button" role="tab" id="tabLogin" aria-selected="true" aria-controls="authForm">Sign in</button>
+        <button type="button" role="tab" id="tabRegister" aria-selected="false" aria-controls="authForm">Create account</button>
+      </div>
+      <label for="authUser">Username</label>
+      <input id="authUser" autocomplete="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_\-]{3,24}">
+      <p class="fine" id="userHint" hidden>3 to 24 letters, numbers, - or _. No email needed.</p>
+      <label for="authPass">Password</label>
+      <input id="authPass" type="password" autocomplete="current-password" required minlength="8" maxlength="200">
+      <p class="fine" id="passHint" hidden>At least 10 characters.</p>
+      <p class="error" id="authError" role="alert"></p>
+      <div class="form-foot">
+        <button class="pill" type="button" id="authCancel">Cancel</button>
+        <button class="btn" type="submit" id="authSubmit">Sign in</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
