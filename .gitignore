@@ -15,3 +15,6 @@ acme*.json
 secrets/
 *.tar.gz
 apps/at-the-helm/data/
+node_modules/
+.cache/
+.pglite-data/
